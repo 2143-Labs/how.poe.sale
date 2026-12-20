@@ -15,12 +15,24 @@ use tower_http::{
     services::{ServeDir, ServeFile},
     set_header::SetResponseHeaderLayer,
 };
+mod telemetry;
+
 use tracing_subscriber::EnvFilter;
+use tracing_subscriber::prelude::*;
 
 #[tokio::main]
 async fn main() {
-    tracing_subscriber::fmt()
-        .with_env_filter(EnvFilter::from_default_env())
+    telemetry::init(
+        "how-poe-sale",
+        env!("CARGO_PKG_VERSION"),
+        vec![opentelemetry::KeyValue::new(
+            "service.instance.id",
+            telemetry::instance_id(),
+        )],
+    );
+    tracing_subscriber::registry()
+        .with(telemetry::layer().with_filter(telemetry::otel_filter()))
+        .with(tracing_subscriber::fmt::layer().with_filter(EnvFilter::from_default_env()))
         .init();
     let port: u16 =
         env::var("PORT").map_or(8080, |p| p.parse().expect("PORT must be a port number"));
@@ -70,6 +82,7 @@ async fn main() {
         )
         .layer(CompressionLayer::new());
 
+    let app = telemetry::with_http_tracing(app);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     let listener = tokio::net::TcpListener::bind(addr).await.expect("bind");
     tracing::info!(%addr, static_dir = %dir.display(), "listening");
@@ -77,6 +90,7 @@ async fn main() {
         .with_graceful_shutdown(shutdown())
         .await
         .expect("serve");
+    telemetry::shutdown();
 }
 
 /// Drop conditional request headers so the file service never answers 304.
