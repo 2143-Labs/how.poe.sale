@@ -1,0 +1,756 @@
+{
+ "url": "https://poe2db.tw/us/Boots_int",
+ "fetched": "2026-12-23",
+ "weights": [
+  {
+   "side": "prefix",
+   "name": "Aqua",
+   "level": 38,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Athlete's",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Azure",
+   "level": 16,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Beryl",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Blazing",
+   "level": 54,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Boggart's",
+   "level": 38,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Cerulean",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Chalybeous",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Cheetah's",
+   "level": 65,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Cobalt",
+   "level": 6,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Dauntless",
+   "level": 54,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Djinn's",
+   "level": 63,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Fearless",
+   "level": 46,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Gazelle's",
+   "level": 46,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Gentian",
+   "level": 54,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Glimmering",
+   "level": 8,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Glittering",
+   "level": 16,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Glowing",
+   "level": 25,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Gremlin's",
+   "level": 19,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Hale",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Healthy",
+   "level": 6,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Hellion's",
+   "level": 82,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Indomitable",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Naga's",
+   "level": 48,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Opalescent",
+   "level": 46,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Pixie's",
+   "level": 10,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Protective",
+   "level": 2,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Pulsing",
+   "level": 46,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Radiating",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Resolute",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Robust",
+   "level": 38,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Rotund",
+   "level": 46,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Runner's",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Sanguine",
+   "level": 16,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Seraphim's",
+   "level": 74,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Shining",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Sprinter's",
+   "level": 16,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Stallion's",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Stalwart",
+   "level": 24,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Stout",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Strong-Willed",
+   "level": 16,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Teal",
+   "level": 25,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Unassailable",
+   "level": 65,
+   "weight": 1000
+  },
+  {
+   "side": "prefix",
+   "name": "Virile",
+   "level": 54,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Adamantite Skin",
+   "level": 54,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Archaeology",
+   "level": 40,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Bameth",
+   "level": 81,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of Banishment",
+   "level": 30,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of Buffering",
+   "level": 48,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Convalescence",
+   "level": 47,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Convection",
+   "level": 20,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Corundum Skin",
+   "level": 63,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Defrosting",
+   "level": 49,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Dissipation",
+   "level": 63,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Earthing",
+   "level": 20,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Entropy",
+   "level": 49,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Ephij",
+   "level": 82,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Eviction",
+   "level": 44,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of Exile",
+   "level": 68,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of Expulsion",
+   "level": 56,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of Fluidity",
+   "level": 36,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Granite Skin",
+   "level": 36,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Grounding",
+   "level": 75,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Haast",
+   "level": 82,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Heating",
+   "level": 20,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Insulation",
+   "level": 36,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Iron Skin",
+   "level": 22,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Magma",
+   "level": 71,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Obsidian Skin",
+   "level": 72,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Platinum Skin",
+   "level": 45,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Plunder",
+   "level": 3,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Raiding",
+   "level": 24,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Recuperation",
+   "level": 58,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Reinforced Skin",
+   "level": 8,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Steel Skin",
+   "level": 29,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Stone Skin",
+   "level": 15,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Thawing",
+   "level": 75,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of Thick Skin",
+   "level": 1,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Titanium Skin",
+   "level": 80,
+   "weight": 800
+  },
+  {
+   "side": "suffix",
+   "name": "of Tzteosh",
+   "level": 82,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of Unfreezing",
+   "level": 36,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of the Apt",
+   "level": 32,
+   "weight": 750
+  },
+  {
+   "side": "suffix",
+   "name": "of the Augur",
+   "level": 33,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Cloud",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Dielectric",
+   "level": 63,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of the Drake",
+   "level": 24,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Flatworm",
+   "level": 11,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Furnace",
+   "level": 48,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Hydra",
+   "level": 26,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Ice",
+   "level": 71,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Impedance",
+   "level": 49,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of the Kiln",
+   "level": 36,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lightning",
+   "level": 71,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lizard",
+   "level": 5,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lost",
+   "level": 16,
+   "weight": 250
+  },
+  {
+   "side": "suffix",
+   "name": "of the Maelstrom",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Narwhal",
+   "level": 26,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Newt",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Penguin",
+   "level": 14,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Philosopher",
+   "level": 44,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Polar Bear",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Prodigy",
+   "level": 22,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Proficient",
+   "level": 60,
+   "weight": 750
+  },
+  {
+   "side": "suffix",
+   "name": "of the Pupil",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Reversal",
+   "level": 75,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of the Sage",
+   "level": 55,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Salamander",
+   "level": 12,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Savant",
+   "level": 66,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Seal",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Skilled",
+   "level": 52,
+   "weight": 750
+  },
+  {
+   "side": "suffix",
+   "name": "of the Squall",
+   "level": 13,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Starfish",
+   "level": 17,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Storm",
+   "level": 25,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Student",
+   "level": 11,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Talented",
+   "level": 40,
+   "weight": 750
+  },
+  {
+   "side": "suffix",
+   "name": "of the Temperate",
+   "level": 63,
+   "weight": 500
+  },
+  {
+   "side": "suffix",
+   "name": "of the Tempest",
+   "level": 49,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Thunderhead",
+   "level": 37,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Troll",
+   "level": 35,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Virtuoso",
+   "level": 74,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Volcano",
+   "level": 60,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Walrus",
+   "level": 50,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Whelpling",
+   "level": 1,
+   "weight": 1000
+  },
+  {
+   "side": "suffix",
+   "name": "of the Worthy",
+   "level": 24,
+   "weight": 750
+  },
+  {
+   "side": "suffix",
+   "name": "of the Yeti",
+   "level": 38,
+   "weight": 1000
+  }
+ ]
+}

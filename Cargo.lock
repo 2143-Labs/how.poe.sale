@@ -796,6 +796,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "poe2"
+version = "0.1.0"
+dependencies = [
+ "poe1",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "portable-atomic"
 version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1529,6 +1538,7 @@ version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
  "poe1",
+ "poe2",
  "serde_json",
  "simple",
  "wasm-bindgen",
