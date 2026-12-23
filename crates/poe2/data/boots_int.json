@@ -1,0 +1,1007 @@
+{
+ "patch": "1.0.0.5.3",
+ "weightsUrl": "https://poe2db.tw/us/Boots_int",
+ "weightsFetched": "2026-12-23",
+ "mods": [
+  {
+   "side": "prefix",
+   "name": "Protective",
+   "level": 2,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(15-26)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Strong-Willed",
+   "level": 16,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(27-42)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Resolute",
+   "level": 33,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(43-55)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Fearless",
+   "level": 46,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(56-67)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Dauntless",
+   "level": 54,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(68-79)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Indomitable",
+   "level": 60,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(80-91)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Unassailable",
+   "level": 65,
+   "weight": 1000,
+   "label": "#% increased Energy Shield",
+   "text": "(92-100)% increased Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Pixie's",
+   "level": 10,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(6-13)% increased Energy Shield\n+(8-13) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Gremlin's",
+   "level": 19,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(14-20)% increased Energy Shield\n+(14-24) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Boggart's",
+   "level": 38,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(21-26)% increased Energy Shield\n+(25-40) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Naga's",
+   "level": 48,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(27-32)% increased Energy Shield\n+(41-63) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Djinn's",
+   "level": 63,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(33-38)% increased Energy Shield\n+(64-94) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Seraphim's",
+   "level": 74,
+   "weight": 1000,
+   "label": "#% increased Energy Shield\n+# to Stun Threshold",
+   "text": "(39-42)% increased Energy Shield\n+(95-136) to Stun Threshold"
+  },
+  {
+   "side": "prefix",
+   "name": "Runner's",
+   "level": 1,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "10% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Sprinter's",
+   "level": 16,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "15% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Stallion's",
+   "level": 33,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "20% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Gazelle's",
+   "level": 46,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "25% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Cheetah's",
+   "level": 65,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "30% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Hellion's",
+   "level": 82,
+   "weight": 1000,
+   "label": "#% increased Movement Speed",
+   "text": "35% increased Movement Speed"
+  },
+  {
+   "side": "prefix",
+   "name": "Shining",
+   "level": 1,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(10-17) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Glimmering",
+   "level": 8,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(18-24) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Glittering",
+   "level": 16,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(25-30) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Glowing",
+   "level": 25,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(31-35) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Radiating",
+   "level": 33,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(36-41) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Pulsing",
+   "level": 46,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(42-47) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Blazing",
+   "level": 54,
+   "weight": 1000,
+   "label": "+# to maximum Energy Shield",
+   "text": "+(48-60) to maximum Energy Shield"
+  },
+  {
+   "side": "prefix",
+   "name": "Hale",
+   "level": 1,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(10-19) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Healthy",
+   "level": 6,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(20-29) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Sanguine",
+   "level": 16,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(30-39) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Stalwart",
+   "level": 24,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(40-59) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Stout",
+   "level": 33,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(60-79) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Robust",
+   "level": 38,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(80-99) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Rotund",
+   "level": 46,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(100-119) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Virile",
+   "level": 54,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(120-139) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Athlete's",
+   "level": 60,
+   "weight": 1000,
+   "label": "+# to maximum Life",
+   "text": "+(140-159) to maximum Life"
+  },
+  {
+   "side": "prefix",
+   "name": "Beryl",
+   "level": 1,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(10-14) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Cobalt",
+   "level": 6,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(15-24) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Azure",
+   "level": 16,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(25-34) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Teal",
+   "level": 25,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(35-54) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Cerulean",
+   "level": 33,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(55-64) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Aqua",
+   "level": 38,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(65-79) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Opalescent",
+   "level": 46,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(80-89) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Gentian",
+   "level": 54,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(90-104) to maximum Mana"
+  },
+  {
+   "side": "prefix",
+   "name": "Chalybeous",
+   "level": 60,
+   "weight": 1000,
+   "label": "+# to maximum Mana",
+   "text": "+(105-124) to maximum Mana"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Newt",
+   "level": 1,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(1-2) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lizard",
+   "level": 5,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(2.1-3) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Flatworm",
+   "level": 11,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(3.1-4) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Starfish",
+   "level": 17,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(4.1-6) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Hydra",
+   "level": 26,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(6.1-9) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Troll",
+   "level": 35,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(9.1-13) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of Convalescence",
+   "level": 47,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(13.1-18) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of Recuperation",
+   "level": 58,
+   "weight": 1000,
+   "label": "# Life Regeneration per second",
+   "text": "(18.1-23) Life Regeneration per second"
+  },
+  {
+   "side": "suffix",
+   "name": "of Buffering",
+   "level": 48,
+   "weight": 1000,
+   "label": "#% increased Energy Shield Recharge Rate",
+   "text": "(16-19)% increased Energy Shield Recharge Rate"
+  },
+  {
+   "side": "suffix",
+   "name": "of Plunder",
+   "level": 3,
+   "weight": 1000,
+   "label": "#% increased Rarity of Items found",
+   "text": "(6-10)% increased Rarity of Items found"
+  },
+  {
+   "side": "suffix",
+   "name": "of Raiding",
+   "level": 24,
+   "weight": 1000,
+   "label": "#% increased Rarity of Items found",
+   "text": "(11-14)% increased Rarity of Items found"
+  },
+  {
+   "side": "suffix",
+   "name": "of Archaeology",
+   "level": 40,
+   "weight": 1000,
+   "label": "#% increased Rarity of Items found",
+   "text": "(15-18)% increased Rarity of Items found"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Worthy",
+   "level": 24,
+   "weight": 750,
+   "label": "#% reduced Attribute Requirements",
+   "text": "15% reduced Attribute Requirements"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Apt",
+   "level": 32,
+   "weight": 750,
+   "label": "#% reduced Attribute Requirements",
+   "text": "20% reduced Attribute Requirements"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Talented",
+   "level": 40,
+   "weight": 750,
+   "label": "#% reduced Attribute Requirements",
+   "text": "25% reduced Attribute Requirements"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Skilled",
+   "level": 52,
+   "weight": 750,
+   "label": "#% reduced Attribute Requirements",
+   "text": "30% reduced Attribute Requirements"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Proficient",
+   "level": 60,
+   "weight": 750,
+   "label": "#% reduced Attribute Requirements",
+   "text": "35% reduced Attribute Requirements"
+  },
+  {
+   "side": "suffix",
+   "name": "of Convection",
+   "level": 20,
+   "weight": 500,
+   "label": "#% reduced Chill Duration on you",
+   "text": "(36-40)% reduced Chill Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Fluidity",
+   "level": 36,
+   "weight": 500,
+   "label": "#% reduced Chill Duration on you",
+   "text": "(41-45)% reduced Chill Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Entropy",
+   "level": 49,
+   "weight": 500,
+   "label": "#% reduced Chill Duration on you",
+   "text": "(46-50)% reduced Chill Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Dissipation",
+   "level": 63,
+   "weight": 500,
+   "label": "#% reduced Chill Duration on you",
+   "text": "(51-55)% reduced Chill Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Reversal",
+   "level": 75,
+   "weight": 500,
+   "label": "#% reduced Chill Duration on you",
+   "text": "(56-60)% reduced Chill Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Heating",
+   "level": 20,
+   "weight": 500,
+   "label": "#% reduced Freeze Duration on you",
+   "text": "(36-40)% reduced Freeze Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Unfreezing",
+   "level": 36,
+   "weight": 500,
+   "label": "#% reduced Freeze Duration on you",
+   "text": "(41-45)% reduced Freeze Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Defrosting",
+   "level": 49,
+   "weight": 500,
+   "label": "#% reduced Freeze Duration on you",
+   "text": "(46-50)% reduced Freeze Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Temperate",
+   "level": 63,
+   "weight": 500,
+   "label": "#% reduced Freeze Duration on you",
+   "text": "(51-55)% reduced Freeze Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Thawing",
+   "level": 75,
+   "weight": 500,
+   "label": "#% reduced Freeze Duration on you",
+   "text": "(56-60)% reduced Freeze Duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Earthing",
+   "level": 20,
+   "weight": 500,
+   "label": "#% reduced Shock duration on you",
+   "text": "(36-40)% reduced Shock duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Insulation",
+   "level": 36,
+   "weight": 500,
+   "label": "#% reduced Shock duration on you",
+   "text": "(41-45)% reduced Shock duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Impedance",
+   "level": 49,
+   "weight": 500,
+   "label": "#% reduced Shock duration on you",
+   "text": "(46-50)% reduced Shock duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Dielectric",
+   "level": 63,
+   "weight": 500,
+   "label": "#% reduced Shock duration on you",
+   "text": "(51-55)% reduced Shock duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of Grounding",
+   "level": 75,
+   "weight": 500,
+   "label": "#% reduced Shock duration on you",
+   "text": "(56-60)% reduced Shock duration on you"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Pupil",
+   "level": 1,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(5-8) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Student",
+   "level": 11,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(9-12) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Prodigy",
+   "level": 22,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(13-16) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Augur",
+   "level": 33,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(17-20) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Philosopher",
+   "level": 44,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(21-24) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Sage",
+   "level": 55,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(25-27) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Savant",
+   "level": 66,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(28-30) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Virtuoso",
+   "level": 74,
+   "weight": 1000,
+   "label": "+# to Intelligence",
+   "text": "+(31-33) to Intelligence"
+  },
+  {
+   "side": "suffix",
+   "name": "of Thick Skin",
+   "level": 1,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(6-11) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Reinforced Skin",
+   "level": 8,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(12-29) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Stone Skin",
+   "level": 15,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(30-49) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Iron Skin",
+   "level": 22,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(50-72) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Steel Skin",
+   "level": 29,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(73-97) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Granite Skin",
+   "level": 36,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(98-124) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Platinum Skin",
+   "level": 45,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(125-163) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Adamantite Skin",
+   "level": 54,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(164-206) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Corundum Skin",
+   "level": 63,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(207-253) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Obsidian Skin",
+   "level": 72,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(254-304) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of Titanium Skin",
+   "level": 80,
+   "weight": 800,
+   "label": "+# to Stun Threshold",
+   "text": "+(305-352) to Stun Threshold"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lost",
+   "level": 16,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(4-7)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Banishment",
+   "level": 30,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(8-11)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Eviction",
+   "level": 44,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(12-15)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Expulsion",
+   "level": 56,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(16-19)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Exile",
+   "level": 68,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(20-23)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Bameth",
+   "level": 81,
+   "weight": 250,
+   "label": "+#% to Chaos Resistance",
+   "text": "+(24-27)% to Chaos Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Seal",
+   "level": 1,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(6-10)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Penguin",
+   "level": 14,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(11-15)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Narwhal",
+   "level": 26,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(16-20)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Yeti",
+   "level": 38,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(21-25)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Walrus",
+   "level": 50,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(26-30)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Polar Bear",
+   "level": 60,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(31-35)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Ice",
+   "level": 71,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(36-40)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Haast",
+   "level": 82,
+   "weight": 1000,
+   "label": "+#% to Cold Resistance",
+   "text": "+(41-45)% to Cold Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Whelpling",
+   "level": 1,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(6-10)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Salamander",
+   "level": 12,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(11-15)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Drake",
+   "level": 24,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(16-20)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Kiln",
+   "level": 36,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(21-25)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Furnace",
+   "level": 48,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(26-30)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Volcano",
+   "level": 60,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(31-35)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Magma",
+   "level": 71,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(36-40)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Tzteosh",
+   "level": 82,
+   "weight": 1000,
+   "label": "+#% to Fire Resistance",
+   "text": "+(41-45)% to Fire Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Cloud",
+   "level": 1,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(6-10)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Squall",
+   "level": 13,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(11-15)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Storm",
+   "level": 25,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(16-20)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Thunderhead",
+   "level": 37,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(21-25)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Tempest",
+   "level": 49,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(26-30)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Maelstrom",
+   "level": 60,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(31-35)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of the Lightning",
+   "level": 71,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(36-40)% to Lightning Resistance"
+  },
+  {
+   "side": "suffix",
+   "name": "of Ephij",
+   "level": 82,
+   "weight": 1000,
+   "label": "+#% to Lightning Resistance",
+   "text": "+(41-45)% to Lightning Resistance"
+  }
+ ]
+}

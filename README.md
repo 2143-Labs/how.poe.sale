@@ -19,6 +19,7 @@ The reverse direction — what could have made a given item — is not built on 
 | `crates/poe1` | The item model, the per-currency crafting rules, the goal filter, and the lumped craft loop with its priced graph. `cargo run -p cli -- loop-report --bundle data/bundle.json --fixtures fixtures --pattern totem-shield --base "Supreme Spiked Shield" --item-level 87 --influence shaper --depth 6` prints the loop. |
 | `crates/cli` | Builds `data/bundle.json` from the pinned repoe export and `rules/`, and `data/simple.json` from `games/simple/`; prints the loop and pool reports. |
 | `crates/simple` | The crafting engine behind the Craft planner page: items, currencies with chances and a cost, methods, crafts wired exit to step with each block reading its own mod filter, and the solver that carries cost and spread through loops. Six bases are compiled in from `crates/simple/data/*.json`; add one by writing a `<name>.spec.json` and running `python3 crates/simple/data/gen_base.py data/raw crates/simple/data/<name>.spec.json > crates/simple/data/<name>.json`, then listing it in `src/bases.rs`. `cargo run -p simple` prints the shield's report (`crates/simple/craft.md`). |
+| `crates/poe2` | Path of Exile 2, one roll at a time: what an Orb of Transmutation can add to energy shield boots. Its pool is compiled in from `crates/poe2/data/boots_int.json`. |
 | `crates/wasm` | The `Bridge` the worker calls, and the `CraftBridge` the Craft planner's worker calls. |
 | `crates/server` | axum static server for the built front end, plus `/health`. |
 | `crates/solver` | Game-agnostic graph solver, kept for the route solver; nothing uses it yet. |
@@ -51,6 +52,8 @@ Container image: `nix build .#container` writes a gzipped image tarball to `./re
 
 The data is pinned to the repoe-fork export of 3.29.3.3 (commit `d8635430f4005faccfed69c7957ef2fb9f8fb1fb`). To move to a new export, change the commit and the nine SRI hashes in both `flake.nix` and `scripts/fetch-data.sh` (compute them with `nix hash file --sri <file>`), regenerate the bundle, and rerun the tests. Several tests assert exact pool weights, so expect to update them on a new patch.
 
+Path of Exile 2 is separate. `python3 crates/poe2/data/gen.py weights` refetches poe2db's weights, and `python3 crates/poe2/data/gen.py pool` joins them with the pinned repoe-fork/poe2 export. To move to a new export, change `PATCH`, `COMMIT` and the two hashes in that script, run both commands, and update the expected numbers in `crates/poe2/tests/boots.rs` and `web/src/__tests__/poe2-engine.test.ts`.
+
 ## Deploy
 
 - Every push to `main` builds `ghcr.io/2143-labs/how-poe-sale:sha-<commit>` and commits that tag to `apps/how-poe-sale.yaml` in [2143-Labs/argo](https://github.com/2143-Labs/argo); Argo CD rolls it out to <https://how.john2143.com>.
@@ -71,3 +74,5 @@ The data is pinned to the repoe-fork export of 3.29.3.3 (commit `d8635430f4005fa
 ## License
 
 MIT, see `LICENSE`. The game data is Grinding Gear Games' and comes from [repoe-fork](https://github.com/repoe-fork/repoe-fork.github.io).
+
+The Path of Exile 2 modifier weights in `crates/poe2/data` come from [poe2db](https://poe2db.tw/us/) under CC BY-NC-SA 3.0, not MIT.

@@ -1,6 +1,7 @@
 //! The wasm-bindgen bridge the Web Workers talk to. `Bridge` holds a game's bundle and answers with
 //! the JSON views of `poe1::api`: the start view, a base's modifiers, the priced craft loop and one
 //! currency's outcomes. `CraftBridge` answers the Craft planner from `simple::api`.
+//! `Poe2Bridge` answers the Path of Exile 2 page from `poe2`.
 
 use poe1::api;
 use poe1::data::Data;
@@ -105,6 +106,28 @@ impl CraftBridge {
     /// A craft, costed: `request` is a JSON `RunRequest`.
     pub fn run(&self, request: &str) -> Result<String, JsValue> {
         let view = simple::api::run(request).map_err(js_error)?;
+        serde_json::to_string(&view).map_err(js_error)
+    }
+}
+
+/// The Path of Exile 2 page's engine. Its one base is compiled into `poe2`.
+#[wasm_bindgen]
+pub struct Poe2Bridge {
+    boots: poe2::Pool,
+}
+
+#[wasm_bindgen]
+impl Poe2Bridge {
+    #[wasm_bindgen(constructor)]
+    pub fn new() -> Result<Poe2Bridge, JsValue> {
+        console_error_panic_hook::set_once();
+        let boots = poe2::Pool::boots().map_err(js_error)?;
+        Ok(Poe2Bridge { boots })
+    }
+
+    /// What one Orb of Transmutation adds to white energy shield boots: `RollView` JSON.
+    pub fn transmute_boots(&self, item_level: u32) -> Result<String, JsValue> {
+        let view = self.boots.transmute(item_level).map_err(js_error)?;
         serde_json::to_string(&view).map_err(js_error)
     }
 }

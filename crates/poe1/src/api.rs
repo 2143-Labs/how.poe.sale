@@ -29,7 +29,7 @@ pub struct Mass {
 }
 
 impl Mass {
-    fn of(mass: Fraction) -> Mass {
+    pub fn of(mass: Fraction) -> Mass {
         Mass {
             exact: mass.to_string(),
             percent: mass.percent_text(6),
