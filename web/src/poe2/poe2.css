@@ -49,30 +49,41 @@
   color: var(--accent);
 }
 
-.goal-group {
+.rule-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+/* A dropdown is as wide as its longest option unless told it may shrink. */
+.rule-fields label,
+.rule-fields select,
+.rule-block select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rule-block {
+  min-width: 0;
   margin: 0 0 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
 
-.goal-group legend {
+.rule-block legend {
   color: var(--muted);
   font-size: 12px;
 }
 
-.goal-want {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+.rule-head,
+.rule-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   margin-bottom: 6px;
 }
 
-@media (max-width: 800px) {
-  .goal-want {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .goal-want select:first-child {
-    grid-column: 1 / -1;
-  }
+.rule-line select {
+  flex: 1 1 260px;
 }

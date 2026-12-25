@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import type { Poe2Bridge } from '../wasm/pkg/solver.js'
+import { type BlockDraft, BlocksPanel } from './BlocksPanel'
 import { percent } from './format'
-import { GoalPanel } from './GoalPanel'
-import type { Goal, RollView, SideView } from './types'
+import type { RollView, SideView, Strength } from './types'
 
-function roll(bridge: Poe2Bridge, level: string): { view: RollView } | { error: string } {
+function roll(bridge: Poe2Bridge, level: string, strength: Strength): { view: RollView } | { error: string } {
   // The engine takes a u32, so "82.5" would be cut to 82 instead of refused.
   if (!/^\d{1,3}$/.test(level)) return { error: 'Item level must be a whole number from 1 to 100.' }
   try {
-    return { view: JSON.parse(bridge.transmute_boots(Number(level))) as RollView }
+    return { view: JSON.parse(bridge.transmute_boots(Number(level), strength)) as RollView }
   } catch (reason) {
     return { error: reason instanceof Error ? reason.message : String(reason) }
   }
@@ -53,11 +53,34 @@ function Side({ title, side }: { title: string; side: SideView }) {
   )
 }
 
+function OrbField({
+  orb,
+  strength,
+  onChange,
+}: {
+  orb: string
+  strength: Strength
+  onChange: (strength: Strength) => void
+}) {
+  return (
+    <label className="inline-field">
+      {orb}
+      <select value={strength} onChange={(event) => onChange(event.target.value as Strength)}>
+        <option value="normal">Normal</option>
+        <option value="greater">Greater (tiers from level 44)</option>
+        <option value="perfect">Perfect (tiers from level 70)</option>
+      </select>
+    </label>
+  )
+}
+
 export function App({ bridge }: { bridge: Poe2Bridge }) {
   const [level, setLevel] = useState('82')
   // Kept here, not in the panel: the panel goes away while the item level is being retyped.
-  const [goal, setGoal] = useState<Goal>({ prefix: [], suffix: [] })
-  const result = useMemo(() => roll(bridge, level), [bridge, level])
+  const [drafts, setDrafts] = useState<BlockDraft[]>([])
+  const [transmutation, setTransmutation] = useState<Strength>('normal')
+  const [augmentation, setAugmentation] = useState<Strength>('normal')
+  const result = useMemo(() => roll(bridge, level, transmutation), [bridge, level, transmutation])
   return (
     <div className="app">
       <header className="app-header">
@@ -69,31 +92,47 @@ export function App({ bridge }: { bridge: Poe2Bridge }) {
       <main>
         <section className="panel">
           <div className="panel-header">
-            <h2>Orb of Transmutation on white energy shield boots</h2>
-            <span className="hint">adds exactly one modifier</span>
+            <h2>Energy shield boots</h2>
+            <span className="hint">white, then one Orb of Transmutation and one Orb of Augmentation</span>
           </div>
-          <label className="inline-field">
-            Item level
-            <input type="number" min={1} max={100} value={level} onChange={(event) => setLevel(event.target.value)} />
-          </label>
+          <div className="rule-fields">
+            <label className="inline-field">
+              Item level
+              <input type="number" min={1} max={100} value={level} onChange={(event) => setLevel(event.target.value)} />
+            </label>
+            <OrbField orb="Orb of Transmutation" strength={transmutation} onChange={setTransmutation} />
+            <OrbField orb="Orb of Augmentation" strength={augmentation} onChange={setAugmentation} />
+          </div>
           {'error' in result ? (
             <p className="error-inline">{result.error}</p>
           ) : (
             <>
-              <p>{result.view.outcomes} possible results. Open a modifier to see its tiers.</p>
+              <p>
+                {result.view.outcomes} possible results from the Orb of Transmutation. Open a modifier to see its
+                tiers.
+              </p>
               <p className="assumptions">
                 These chances are estimates. What can roll comes from the {result.view.source.patch} game files. How
                 often it rolls comes from <a href={result.view.source.weightsUrl}>poe2db</a> (read{' '}
                 {result.view.source.weightsFetched}, CC BY-NC-SA 3.0), where players worked the weights out before
-                1.0. For one orb, the page also assumes prefixes and suffixes share one pool, which nobody has
-                confirmed. The chances after both orbs do not depend on that.
+                1.0. Every number inside a tier is assumed equally likely. A modifier with no tier high enough for a
+                Greater or Perfect orb still rolls, at its best tier. The page also assumes prefixes and suffixes share
+                one pool, which nobody has confirmed; the chance after both orbs only depends on that when the two orbs
+                differ in strength.
               </p>
             </>
           )}
         </section>
         {'view' in result && (
           <>
-            <GoalPanel bridge={bridge} itemLevel={result.view.itemLevel} goal={goal} setGoal={setGoal} />
+            <BlocksPanel
+              bridge={bridge}
+              itemLevel={result.view.itemLevel}
+              transmutation={transmutation}
+              augmentation={augmentation}
+              drafts={drafts}
+              setDrafts={setDrafts}
+            />
             <div className="roll-sides">
               <Side title="Prefixes" side={result.view.prefixes} />
               <Side title="Suffixes" side={result.view.suffixes} />

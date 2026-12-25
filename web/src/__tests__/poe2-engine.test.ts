@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { Goal, GoalView, RollView } from '../poe2/types'
+import type { GoalRequest, GoalView, RollView } from '../poe2/types'
 import init, { Poe2Bridge } from '../wasm/pkg/solver.js'
 
 let loaded: Promise<unknown> | null = null
@@ -15,28 +15,51 @@ async function engine(): Promise<Poe2Bridge> {
 
 describe('the Path of Exile 2 engine in the browser', () => {
   it('lists what one Orb of Transmutation can add', async () => {
-    const view = JSON.parse((await engine()).transmute_boots(82)) as RollView
+    const view = JSON.parse((await engine()).transmute_boots(82, 'normal')) as RollView
     expect(view.outcomes).toBe(125)
     expect(view.prefixes.chance.exact).toBe('880/2191')
   })
 
-  it('meets a goal by its combinations', async () => {
-    const goal: Goal = {
-      prefix: [[{ label: '#% increased Movement Speed', minLevel: 1 }]],
-      suffix: [[{ label: '+#% to Chaos Resistance', minLevel: 1 }]],
+  it('says how often two orbs pass every block', async () => {
+    const line = (stat: string, min: number | null) => ({ stat, min, weight: 1 })
+    const request: GoalRequest = {
+      itemLevel: 82,
+      transmutation: 'normal',
+      augmentation: 'normal',
+      blocks: [
+        {
+          kind: 'count',
+          min: 1,
+          lines: [line('+# to maximum Life', null), line('#% increased Movement Speed', null)],
+        },
+        {
+          kind: 'count',
+          min: 1,
+          lines: ['Fire', 'Cold', 'Lightning', 'Chaos'].map((kind) => line(`+#% to ${kind} Resistance`, 35)),
+        },
+      ],
     }
-    const view = JSON.parse((await engine()).boots_goal(82, JSON.stringify(goal))) as GoalView
-    expect(view.transmutation.chance.exact).toBe('150/2191')
-    expect(view.augmentation.rows).toEqual([{ prefix: 0, suffix: 0, chance: view.augmentation.chance }])
-    // 3/22 of the prefixes and 10/437 of the suffixes.
-    expect(view.augmentation.chance.exact).toBe('15/4807')
+    const view = JSON.parse((await engine()).boots_goal(JSON.stringify(request))) as GoalView
+    expect(view.hit).toBeCloseTo(15 / 437, 12)
+    expect(view.rows).toHaveLength(6)
+  })
+
+  it('refuses a Perfect orb on an item below its minimum level', async () => {
+    const bridge = await engine()
+    let message: string | null = null
+    try {
+      bridge.transmute_boots(69, 'perfect')
+    } catch (reason) {
+      message = String(reason)
+    }
+    expect(message).toContain('at least 70')
   })
 
   it('refuses an item level the game does not have', async () => {
     const bridge = await engine()
     let message: string | null = null
     try {
-      bridge.transmute_boots(0)
+      bridge.transmute_boots(0, 'normal')
     } catch (reason) {
       message = String(reason)
     }
