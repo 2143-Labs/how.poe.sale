@@ -101,8 +101,13 @@ def pool():
         sys.exit(f"{len(boots)} energy shield boots have {len(pools)} different pools")
 
     out = []
+    families = {}
     for id in pools.pop():
         mod = mods[id]
+        for family in mod["groups"]:
+            # `Pool::goal` multiplies the two sides' chances, which needs them to be independent.
+            if families.setdefault(family, mod["generation_type"]) != mod["generation_type"]:
+                sys.exit(f"{id}: family {family} is on both sides")
         key = (mod["generation_type"], mod["name"], mod["required_level"])
         if key not in weight:
             sys.exit(f"{id}: no weight for {key}")

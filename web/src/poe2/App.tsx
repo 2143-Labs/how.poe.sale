@@ -1,11 +1,8 @@
 import { useMemo, useState } from 'react'
-import type { Mass } from '../app/types'
 import type { Poe2Bridge } from '../wasm/pkg/solver.js'
-import type { RollView, SideView } from './types'
-
-function percent(mass: Mass): string {
-  return `${Number(mass.percent).toFixed(2)}%`
-}
+import { percent } from './format'
+import { GoalPanel } from './GoalPanel'
+import type { Goal, RollView, SideView } from './types'
 
 function roll(bridge: Poe2Bridge, level: string): { view: RollView } | { error: string } {
   // The engine takes a u32, so "82.5" would be cut to 82 instead of refused.
@@ -58,6 +55,8 @@ function Side({ title, side }: { title: string; side: SideView }) {
 
 export function App({ bridge }: { bridge: Poe2Bridge }) {
   const [level, setLevel] = useState('82')
+  // Kept here, not in the panel: the panel goes away while the item level is being retyped.
+  const [goal, setGoal] = useState<Goal>({ prefix: [], suffix: [] })
   const result = useMemo(() => roll(bridge, level), [bridge, level])
   return (
     <div className="app">
@@ -86,16 +85,20 @@ export function App({ bridge }: { bridge: Poe2Bridge }) {
                 These chances are estimates. What can roll comes from the {result.view.source.patch} game files. How
                 often it rolls comes from <a href={result.view.source.weightsUrl}>poe2db</a> (read{' '}
                 {result.view.source.weightsFetched}, CC BY-NC-SA 3.0), where players worked the weights out before
-                1.0. The page also assumes prefixes and suffixes share one pool, which nobody has confirmed.
+                1.0. For one orb, the page also assumes prefixes and suffixes share one pool, which nobody has
+                confirmed. The chances after both orbs do not depend on that.
               </p>
             </>
           )}
         </section>
         {'view' in result && (
-          <div className="roll-sides">
-            <Side title="Prefixes" side={result.view.prefixes} />
-            <Side title="Suffixes" side={result.view.suffixes} />
-          </div>
+          <>
+            <GoalPanel bridge={bridge} itemLevel={result.view.itemLevel} goal={goal} setGoal={setGoal} />
+            <div className="roll-sides">
+              <Side title="Prefixes" side={result.view.prefixes} />
+              <Side title="Suffixes" side={result.view.suffixes} />
+            </div>
+          </>
         )}
       </main>
     </div>

@@ -48,3 +48,31 @@
 .assumptions a {
   color: var(--accent);
 }
+
+.goal-group {
+  margin: 0 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.goal-group legend {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.goal-want {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 800px) {
+  .goal-want {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .goal-want select:first-child {
+    grid-column: 1 / -1;
+  }
+}

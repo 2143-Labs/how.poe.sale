@@ -1,5 +1,6 @@
 //! Path of Exile 2, one roll at a time: what an Orb of Transmutation can add to a white pair of
-//! energy shield boots, and how likely each modifier is.
+//! energy shield boots, how likely each modifier is, and how likely that orb and an Orb of
+//! Augmentation are to make the item a [`Goal`] describes.
 //!
 //! Which modifiers can roll comes from the game's files. Their weights are players' estimates, so
 //! a chance here is exact arithmetic over estimated numbers.
@@ -87,6 +88,69 @@ pub struct SourceView {
     pub weights_fetched: String,
 }
 
+/// The magic item wanted: what its one prefix and its one suffix may be. A position takes any of
+/// its groups, and one with no groups takes anything.
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Goal {
+    pub prefix: Vec<Group>,
+    pub suffix: Vec<Group>,
+}
+
+/// Modifiers that are as good as each other.
+pub type Group = Vec<Want>;
+
+/// One kind of modifier, at the tier that needs `min_level` or a better one.
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Want {
+    pub label: String,
+    pub min_level: u32,
+}
+
+/// How often a goal is met.
+#[derive(Serialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct GoalView {
+    /// After the Orb of Transmutation: its one modifier is in one of the groups.
+    pub transmutation: StepView,
+    /// After an Orb of Augmentation too: both positions are as wanted.
+    pub augmentation: StepView,
+}
+
+#[derive(Serialize, Debug)]
+pub struct StepView {
+    pub chance: Mass,
+    /// Likeliest first. No item is in two rows, so they add up to `chance`.
+    pub rows: Vec<RowView>,
+}
+
+/// One combination, each group by its place in the goal. `None` is a position no group fills.
+#[derive(Serialize, Debug)]
+pub struct RowView {
+    pub prefix: Option<usize>,
+    pub suffix: Option<usize>,
+    pub chance: Mass,
+}
+
+/// One position's groups as weights.
+struct Position {
+    /// Everything the side can roll.
+    side: u64,
+    groups: Vec<u64>,
+}
+
+impl Position {
+    /// What the position accepts: its groups, or the whole side when it has none.
+    fn accepted(&self) -> Vec<(Option<usize>, u64)> {
+        if self.groups.is_empty() {
+            return vec![(None, self.side)];
+        }
+        let groups = self.groups.iter().enumerate();
+        groups.map(|(at, &weight)| (Some(at), weight)).collect()
+    }
+}
+
 impl Pool {
     /// The energy shield boots compiled into this crate.
     pub fn boots() -> Result<Pool, String> {
@@ -108,10 +172,7 @@ impl Pool {
     /// One Orb of Transmutation on a white item: exactly one modifier, drawn by weight from the
     /// prefixes and suffixes together. No source confirms that the game pools the two sides.
     pub fn transmute(&self, item_level: u32) -> Result<RollView, String> {
-        if !(1..=100).contains(&item_level) {
-            return Err("Item level must be a whole number from 1 to 100.".into());
-        }
-        let open: Vec<&Mod> = self.mods.iter().filter(|m| m.level <= item_level).collect();
+        let open = self.open(item_level)?;
         let total = weight(&open);
         Ok(RollView {
             item_level,
@@ -125,6 +186,86 @@ impl Pool {
             },
         })
     }
+
+    /// How often a white item meets the goal after an Orb of Transmutation, and after an Orb of
+    /// Augmentation as well.
+    ///
+    /// The second orb fills the side the first left empty, so the item ends with one draw from each
+    /// side. `data/gen.py` checks that no family is on both sides, so neither draw changes the
+    /// other's pool: the two are independent whichever side came first, and their chances multiply.
+    pub fn goal(&self, item_level: u32, goal: &Goal) -> Result<GoalView, String> {
+        let open = self.open(item_level)?;
+        let prefix = self.position(&open, Side::Prefix, &goal.prefix)?;
+        let suffix = self.position(&open, Side::Suffix, &goal.suffix)?;
+
+        let prefixes = prefix.groups.iter().enumerate();
+        let suffixes = suffix.groups.iter().enumerate();
+        let either = prefixes
+            .map(|(at, &weight)| (Some(at), None, weight))
+            .chain(suffixes.map(|(at, &weight)| (None, Some(at), weight)))
+            .collect();
+        let mut both = Vec::new();
+        for (p, p_weight) in prefix.accepted() {
+            for (s, s_weight) in suffix.accepted() {
+                both.push((p, s, p_weight * s_weight));
+            }
+        }
+        Ok(GoalView {
+            transmutation: step(either, weight(&open))?,
+            augmentation: step(both, prefix.side * suffix.side)?,
+        })
+    }
+
+    /// The modifiers an item of this level can roll.
+    fn open(&self, item_level: u32) -> Result<Vec<&Mod>, String> {
+        if !(1..=100).contains(&item_level) {
+            return Err("Item level must be a whole number from 1 to 100.".into());
+        }
+        Ok(self.mods.iter().filter(|m| m.level <= item_level).collect())
+    }
+
+    /// Weighs a position's groups. A modifier that fits two groups counts in the first, so the
+    /// groups never share one.
+    fn position(&self, open: &[&Mod], side: Side, groups: &[Group]) -> Result<Position, String> {
+        for want in groups.iter().flatten() {
+            let known = |m: &Mod| m.side == side && m.label == want.label;
+            if !self.mods.iter().any(known) {
+                return Err(format!("{:?} is not a {side:?} here", want.label));
+            }
+        }
+        let mut position = Position {
+            side: 0,
+            groups: vec![0; groups.len()],
+        };
+        for m in open.iter().filter(|m| m.side == side) {
+            position.side += m.weight;
+            let fits = |w: &Want| w.label == m.label && w.min_level <= m.level;
+            if let Some(at) = groups.iter().position(|group| group.iter().any(fits)) {
+                position.groups[at] += m.weight;
+            }
+        }
+        Ok(position)
+    }
+}
+
+fn step(
+    mut rows: Vec<(Option<usize>, Option<usize>, u64)>,
+    total: u64,
+) -> Result<StepView, String> {
+    rows.sort_by_key(|&(_, _, weight)| std::cmp::Reverse(weight));
+    Ok(StepView {
+        chance: chance(rows.iter().map(|&(_, _, weight)| weight).sum(), total)?,
+        rows: rows
+            .into_iter()
+            .map(|(prefix, suffix, weight)| {
+                Ok(RowView {
+                    prefix,
+                    suffix,
+                    chance: chance(weight, total)?,
+                })
+            })
+            .collect::<Result<_, String>>()?,
+    })
 }
 
 fn weight(mods: &[&Mod]) -> u64 {

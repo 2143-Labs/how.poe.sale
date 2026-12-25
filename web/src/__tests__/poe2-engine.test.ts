@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { RollView } from '../poe2/types'
+import type { Goal, GoalView, RollView } from '../poe2/types'
 import init, { Poe2Bridge } from '../wasm/pkg/solver.js'
 
 let loaded: Promise<unknown> | null = null
@@ -18,6 +18,18 @@ describe('the Path of Exile 2 engine in the browser', () => {
     const view = JSON.parse((await engine()).transmute_boots(82)) as RollView
     expect(view.outcomes).toBe(125)
     expect(view.prefixes.chance.exact).toBe('880/2191')
+  })
+
+  it('meets a goal by its combinations', async () => {
+    const goal: Goal = {
+      prefix: [[{ label: '#% increased Movement Speed', minLevel: 1 }]],
+      suffix: [[{ label: '+#% to Chaos Resistance', minLevel: 1 }]],
+    }
+    const view = JSON.parse((await engine()).boots_goal(82, JSON.stringify(goal))) as GoalView
+    expect(view.transmutation.chance.exact).toBe('150/2191')
+    expect(view.augmentation.rows).toEqual([{ prefix: 0, suffix: 0, chance: view.augmentation.chance }])
+    // 3/22 of the prefixes and 10/437 of the suffixes.
+    expect(view.augmentation.chance.exact).toBe('15/4807')
   })
 
   it('refuses an item level the game does not have', async () => {

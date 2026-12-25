@@ -130,4 +130,11 @@ impl Poe2Bridge {
         let view = self.boots.transmute(item_level).map_err(js_error)?;
         serde_json::to_string(&view).map_err(js_error)
     }
+
+    /// How often white energy shield boots meet a goal (`poe2::Goal` JSON): `GoalView` JSON.
+    pub fn boots_goal(&self, item_level: u32, goal: &str) -> Result<String, JsValue> {
+        let goal = serde_json::from_str(goal).map_err(js_error)?;
+        let view = self.boots.goal(item_level, &goal).map_err(js_error)?;
+        serde_json::to_string(&view).map_err(js_error)
+    }
 }
