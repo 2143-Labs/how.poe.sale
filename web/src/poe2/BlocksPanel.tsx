@@ -1,21 +1,10 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { tries } from '../app/format'
 import type { Poe2Bridge } from '../wasm/pkg/solver.js'
+import { type BlockDraft, draftsOf, type LineDraft, parse } from './drafts'
+import { BOOTS, deleteFilter, freshId, readFilters, type SavedFilter, saveFilter } from './filters'
 import { percentOf } from './format'
 import type { Block, GoalRequest, GoalView, Kind, StatView, Strength } from './types'
-
-/** A block as typed. Numbers stay text, so a half-typed "0." is not rewritten under the cursor. */
-export interface BlockDraft {
-  kind: Kind
-  min: string
-  lines: LineDraft[]
-}
-
-interface LineDraft {
-  stat: string
-  min: string
-  weight: string
-}
 
 const KINDS: Record<Kind, string> = {
   and: 'AND: every line',
@@ -27,26 +16,6 @@ const KINDS: Record<Kind, string> = {
 /** A hybrid modifier's two lines, on one. */
 function oneLine(text: string): string {
   return text.replaceAll('\n', ' and ')
-}
-
-/** The blocks as the engine reads them, or what is still missing. */
-function parse(drafts: BlockDraft[]): Block[] | string {
-  const blocks: Block[] = []
-  for (const [at, draft] of drafts.entries()) {
-    const needsMin = draft.kind === 'count' || draft.kind === 'sum'
-    const missing = (needsMin && draft.min === '') || (draft.kind === 'sum' && draft.lines.some((l) => l.weight === ''))
-    if (missing) return `Block ${at + 1} needs a number.`
-    blocks.push({
-      kind: draft.kind,
-      min: Number(draft.min),
-      lines: draft.lines.map((line) => ({
-        stat: line.stat,
-        min: line.min === '' ? null : Number(line.min),
-        weight: Number(line.weight),
-      })),
-    })
-  }
-  return blocks
 }
 
 function nextLine(stats: StatView[], lines: LineDraft[]): LineDraft {
@@ -194,39 +163,147 @@ function Result({ view }: { view: GoalView }) {
   )
 }
 
+/** The filter on screen: a saved one, or a new one while `id` is null. */
+export interface OpenFilter {
+  id: string | null
+  name: string
+  drafts: BlockDraft[]
+}
+
+export const NEW_FILTER: OpenFilter = { id: null, name: '', drafts: [] }
+
+function messageOf(reason: unknown): string {
+  return reason instanceof Error ? reason.message : String(reason)
+}
+
+/** Picks, saves and deletes the filters kept in this browser. */
+function FilterBar({
+  storage,
+  open,
+  setOpen,
+  blocks,
+}: {
+  storage: Storage | null
+  open: OpenFilter
+  setOpen: (open: OpenFilter) => void
+  /** The blocks on screen, or what is still missing from them. */
+  blocks: Block[] | string
+}) {
+  const [{ saved, error }, setState] = useState((): { saved: SavedFilter[]; error: string | null } => {
+    try {
+      return { saved: readFilters(storage), error: null }
+    } catch (reason) {
+      return { saved: [], error: messageOf(reason) }
+    }
+  })
+  const current = saved.find((filter) => filter.id === open.id)
+  const name = open.name.trim()
+  const changed = current
+    ? name !== current.name || JSON.stringify(blocks) !== JSON.stringify(current.blocks)
+    : open.drafts.length > 0
+  const ready = name !== '' && typeof blocks !== 'string' && blocks.length > 0
+
+  const save = (id: string) => {
+    if (typeof blocks === 'string') return
+    try {
+      setState({ saved: saveFilter(storage, { id, name, base: BOOTS, blocks }), error: null })
+      setOpen({ ...open, id, name })
+    } catch (reason) {
+      setState({ saved, error: messageOf(reason) })
+    }
+  }
+  const pick = (id: string) => {
+    if (changed && !window.confirm('Your changes to this filter are not saved. Leave them behind?')) return
+    const next = saved.find((filter) => filter.id === id)
+    setState({ saved, error: null })
+    setOpen(next ? { id, name: next.name, drafts: draftsOf(next.blocks) } : NEW_FILTER)
+  }
+  const forget = (id: string) => {
+    try {
+      setState({ saved: deleteFilter(storage, id), error: null })
+      // The blocks stay on screen, so saving them again undoes the delete.
+      setOpen({ ...open, id: null })
+    } catch (reason) {
+      setState({ saved, error: messageOf(reason) })
+    }
+  }
+
+  return (
+    <>
+      <div className="rule-head">
+        <select aria-label="saved filters" value={current?.id ?? ''} onChange={(event) => pick(event.target.value)}>
+          <option value="">New filter</option>
+          {saved.map((filter) => (
+            <option key={filter.id} value={filter.id}>
+              {filter.name}
+            </option>
+          ))}
+        </select>
+        <input
+          type="text"
+          aria-label="filter name"
+          placeholder="Name this filter"
+          value={open.name}
+          onChange={(event) => setOpen({ ...open, name: event.target.value })}
+        />
+        <button type="button" disabled={!ready || !changed} onClick={() => save(current?.id ?? freshId())}>
+          Save
+        </button>
+        {current && (
+          <>
+            <button type="button" disabled={!ready || !changed} onClick={() => save(freshId())}>
+              Save as new
+            </button>
+            <button type="button" onClick={() => forget(current.id)}>
+              Delete
+            </button>
+          </>
+        )}
+        {changed && <span className="hint">not saved</span>}
+      </div>
+      {error && <p className="error-inline">{error}</p>}
+    </>
+  )
+}
+
 /** The rules the finished boots have to pass, and how often the two orbs get there. */
 export function BlocksPanel({
   bridge,
+  storage,
   itemLevel,
   transmutation,
   augmentation,
-  drafts,
-  setDrafts,
+  open,
+  setOpen,
 }: {
   bridge: Poe2Bridge
+  storage: Storage | null
   itemLevel: number
   transmutation: Strength
   augmentation: Strength
-  drafts: BlockDraft[]
-  setDrafts: (drafts: BlockDraft[]) => void
+  open: OpenFilter
+  setOpen: (open: OpenFilter) => void
 }) {
+  const { drafts } = open
+  const setDrafts = (next: BlockDraft[]) => setOpen({ ...open, drafts: next })
+  const blocks = useMemo(() => parse(drafts), [drafts])
   const stats = useMemo(() => JSON.parse(bridge.boots_stats()) as StatView[], [bridge])
   const result = useMemo((): GoalView | string => {
-    const blocks = parse(drafts)
     if (typeof blocks === 'string') return blocks
     const request: GoalRequest = { itemLevel, transmutation, augmentation, blocks }
     try {
       return JSON.parse(bridge.boots_goal(JSON.stringify(request))) as GoalView
     } catch (reason) {
-      return reason instanceof Error ? reason.message : String(reason)
+      return messageOf(reason)
     }
-  }, [bridge, itemLevel, transmutation, augmentation, drafts])
+  }, [bridge, itemLevel, transmutation, augmentation, blocks])
   return (
     <section className="panel">
       <div className="panel-header">
         <h2>What you want</h2>
         <span className="hint">every block has to pass</span>
       </div>
+      <FilterBar storage={storage} open={open} setOpen={setOpen} blocks={blocks} />
       {drafts.length === 0 && <p className="hint">No blocks yet, so anything counts.</p>}
       {drafts.map((block, at) => (
         <BlockEditor
