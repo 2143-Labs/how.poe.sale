@@ -125,16 +125,26 @@ impl Poe2Bridge {
         Ok(Poe2Bridge { boots })
     }
 
-    /// What one Orb of Transmutation adds to white energy shield boots: `RollView` JSON.
-    pub fn transmute_boots(&self, item_level: u32) -> Result<String, JsValue> {
-        let view = self.boots.transmute(item_level).map_err(js_error)?;
+    /// What one Orb of Transmutation (`normal`, `greater` or `perfect`) adds to white energy
+    /// shield boots: `RollView` JSON.
+    pub fn transmute_boots(&self, item_level: u32, strength: &str) -> Result<String, JsValue> {
+        let strength = strength.parse().map_err(js_error)?;
+        let view = self
+            .boots
+            .transmute(item_level, strength)
+            .map_err(js_error)?;
         serde_json::to_string(&view).map_err(js_error)
     }
 
-    /// How often white energy shield boots meet a goal (`poe2::Goal` JSON): `GoalView` JSON.
-    pub fn boots_goal(&self, item_level: u32, goal: &str) -> Result<String, JsValue> {
-        let goal = serde_json::from_str(goal).map_err(js_error)?;
-        let view = self.boots.goal(item_level, &goal).map_err(js_error)?;
+    /// Every stat a goal can name: `StatView[]` JSON.
+    pub fn boots_stats(&self) -> Result<String, JsValue> {
+        serde_json::to_string(&self.boots.stats()).map_err(js_error)
+    }
+
+    /// How often two orbs make the boots a `poe2::GoalRequest` JSON describes: `GoalView` JSON.
+    pub fn boots_goal(&self, request: &str) -> Result<String, JsValue> {
+        let request = serde_json::from_str(request).map_err(js_error)?;
+        let view = self.boots.goal(&request).map_err(js_error)?;
         serde_json::to_string(&view).map_err(js_error)
     }
 }

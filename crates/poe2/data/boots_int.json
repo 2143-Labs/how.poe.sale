@@ -9,7 +9,15 @@
    "level": 2,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(15-26)% increased Energy Shield"
+   "text": "(15-26)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 15,
+     "max": 26,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -17,7 +25,15 @@
    "level": 16,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(27-42)% increased Energy Shield"
+   "text": "(27-42)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 27,
+     "max": 42,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -25,7 +41,15 @@
    "level": 33,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(43-55)% increased Energy Shield"
+   "text": "(43-55)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 43,
+     "max": 55,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -33,7 +57,15 @@
    "level": 46,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(56-67)% increased Energy Shield"
+   "text": "(56-67)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 56,
+     "max": 67,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -41,7 +73,15 @@
    "level": 54,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(68-79)% increased Energy Shield"
+   "text": "(68-79)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 68,
+     "max": 79,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -49,7 +89,15 @@
    "level": 60,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(80-91)% increased Energy Shield"
+   "text": "(80-91)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 80,
+     "max": 91,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -57,7 +105,15 @@
    "level": 65,
    "weight": 1000,
    "label": "#% increased Energy Shield",
-   "text": "(92-100)% increased Energy Shield"
+   "text": "(92-100)% increased Energy Shield",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 92,
+     "max": 100,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -65,7 +121,21 @@
    "level": 10,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(6-13)% increased Energy Shield\n+(8-13) to Stun Threshold"
+   "text": "(6-13)% increased Energy Shield\n+(8-13) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 6,
+     "max": 13,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 8,
+     "max": 13,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -73,7 +143,21 @@
    "level": 19,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(14-20)% increased Energy Shield\n+(14-24) to Stun Threshold"
+   "text": "(14-20)% increased Energy Shield\n+(14-24) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 14,
+     "max": 20,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 14,
+     "max": 24,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -81,7 +165,21 @@
    "level": 38,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(21-26)% increased Energy Shield\n+(25-40) to Stun Threshold"
+   "text": "(21-26)% increased Energy Shield\n+(25-40) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 21,
+     "max": 26,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 25,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -89,7 +187,21 @@
    "level": 48,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(27-32)% increased Energy Shield\n+(41-63) to Stun Threshold"
+   "text": "(27-32)% increased Energy Shield\n+(41-63) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 27,
+     "max": 32,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 41,
+     "max": 63,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -97,7 +209,21 @@
    "level": 63,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(33-38)% increased Energy Shield\n+(64-94) to Stun Threshold"
+   "text": "(33-38)% increased Energy Shield\n+(64-94) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 33,
+     "max": 38,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 64,
+     "max": 94,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -105,7 +231,21 @@
    "level": 74,
    "weight": 1000,
    "label": "#% increased Energy Shield\n+# to Stun Threshold",
-   "text": "(39-42)% increased Energy Shield\n+(95-136) to Stun Threshold"
+   "text": "(39-42)% increased Energy Shield\n+(95-136) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield",
+     "min": 39,
+     "max": 42,
+     "per": 1
+    },
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 95,
+     "max": 136,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -113,7 +253,15 @@
    "level": 1,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "10% increased Movement Speed"
+   "text": "10% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 10,
+     "max": 10,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -121,7 +269,15 @@
    "level": 16,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "15% increased Movement Speed"
+   "text": "15% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 15,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -129,7 +285,15 @@
    "level": 33,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "20% increased Movement Speed"
+   "text": "20% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 20,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -137,7 +301,15 @@
    "level": 46,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "25% increased Movement Speed"
+   "text": "25% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 25,
+     "max": 25,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -145,7 +317,15 @@
    "level": 65,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "30% increased Movement Speed"
+   "text": "30% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 30,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -153,7 +333,15 @@
    "level": 82,
    "weight": 1000,
    "label": "#% increased Movement Speed",
-   "text": "35% increased Movement Speed"
+   "text": "35% increased Movement Speed",
+   "rolls": [
+    {
+     "stat": "#% increased Movement Speed",
+     "min": 35,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -161,7 +349,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(10-17) to maximum Energy Shield"
+   "text": "+(10-17) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 10,
+     "max": 17,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -169,7 +365,15 @@
    "level": 8,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(18-24) to maximum Energy Shield"
+   "text": "+(18-24) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 18,
+     "max": 24,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -177,7 +381,15 @@
    "level": 16,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(25-30) to maximum Energy Shield"
+   "text": "+(25-30) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 25,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -185,7 +397,15 @@
    "level": 25,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(31-35) to maximum Energy Shield"
+   "text": "+(31-35) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 31,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -193,7 +413,15 @@
    "level": 33,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(36-41) to maximum Energy Shield"
+   "text": "+(36-41) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 36,
+     "max": 41,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -201,7 +429,15 @@
    "level": 46,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(42-47) to maximum Energy Shield"
+   "text": "+(42-47) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 42,
+     "max": 47,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -209,7 +445,15 @@
    "level": 54,
    "weight": 1000,
    "label": "+# to maximum Energy Shield",
-   "text": "+(48-60) to maximum Energy Shield"
+   "text": "+(48-60) to maximum Energy Shield",
+   "rolls": [
+    {
+     "stat": "+# to maximum Energy Shield",
+     "min": 48,
+     "max": 60,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -217,7 +461,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(10-19) to maximum Life"
+   "text": "+(10-19) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 10,
+     "max": 19,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -225,7 +477,15 @@
    "level": 6,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(20-29) to maximum Life"
+   "text": "+(20-29) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 20,
+     "max": 29,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -233,7 +493,15 @@
    "level": 16,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(30-39) to maximum Life"
+   "text": "+(30-39) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 30,
+     "max": 39,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -241,7 +509,15 @@
    "level": 24,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(40-59) to maximum Life"
+   "text": "+(40-59) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 40,
+     "max": 59,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -249,7 +525,15 @@
    "level": 33,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(60-79) to maximum Life"
+   "text": "+(60-79) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 60,
+     "max": 79,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -257,7 +541,15 @@
    "level": 38,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(80-99) to maximum Life"
+   "text": "+(80-99) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 80,
+     "max": 99,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -265,7 +557,15 @@
    "level": 46,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(100-119) to maximum Life"
+   "text": "+(100-119) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 100,
+     "max": 119,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -273,7 +573,15 @@
    "level": 54,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(120-139) to maximum Life"
+   "text": "+(120-139) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 120,
+     "max": 139,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -281,7 +589,15 @@
    "level": 60,
    "weight": 1000,
    "label": "+# to maximum Life",
-   "text": "+(140-159) to maximum Life"
+   "text": "+(140-159) to maximum Life",
+   "rolls": [
+    {
+     "stat": "+# to maximum Life",
+     "min": 140,
+     "max": 159,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -289,7 +605,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(10-14) to maximum Mana"
+   "text": "+(10-14) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 10,
+     "max": 14,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -297,7 +621,15 @@
    "level": 6,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(15-24) to maximum Mana"
+   "text": "+(15-24) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 15,
+     "max": 24,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -305,7 +637,15 @@
    "level": 16,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(25-34) to maximum Mana"
+   "text": "+(25-34) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 25,
+     "max": 34,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -313,7 +653,15 @@
    "level": 25,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(35-54) to maximum Mana"
+   "text": "+(35-54) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 35,
+     "max": 54,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -321,7 +669,15 @@
    "level": 33,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(55-64) to maximum Mana"
+   "text": "+(55-64) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 55,
+     "max": 64,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -329,7 +685,15 @@
    "level": 38,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(65-79) to maximum Mana"
+   "text": "+(65-79) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 65,
+     "max": 79,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -337,7 +701,15 @@
    "level": 46,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(80-89) to maximum Mana"
+   "text": "+(80-89) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 80,
+     "max": 89,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -345,7 +717,15 @@
    "level": 54,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(90-104) to maximum Mana"
+   "text": "+(90-104) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 90,
+     "max": 104,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "prefix",
@@ -353,7 +733,15 @@
    "level": 60,
    "weight": 1000,
    "label": "+# to maximum Mana",
-   "text": "+(105-124) to maximum Mana"
+   "text": "+(105-124) to maximum Mana",
+   "rolls": [
+    {
+     "stat": "+# to maximum Mana",
+     "min": 105,
+     "max": 124,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -361,7 +749,15 @@
    "level": 1,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(1-2) Life Regeneration per second"
+   "text": "(1-2) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 60,
+     "max": 120,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -369,7 +765,15 @@
    "level": 5,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(2.1-3) Life Regeneration per second"
+   "text": "(2.1-3) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 126,
+     "max": 180,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -377,7 +781,15 @@
    "level": 11,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(3.1-4) Life Regeneration per second"
+   "text": "(3.1-4) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 186,
+     "max": 240,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -385,7 +797,15 @@
    "level": 17,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(4.1-6) Life Regeneration per second"
+   "text": "(4.1-6) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 246,
+     "max": 360,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -393,7 +813,15 @@
    "level": 26,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(6.1-9) Life Regeneration per second"
+   "text": "(6.1-9) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 366,
+     "max": 540,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -401,7 +829,15 @@
    "level": 35,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(9.1-13) Life Regeneration per second"
+   "text": "(9.1-13) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 546,
+     "max": 780,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -409,7 +845,15 @@
    "level": 47,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(13.1-18) Life Regeneration per second"
+   "text": "(13.1-18) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 786,
+     "max": 1080,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -417,7 +861,15 @@
    "level": 58,
    "weight": 1000,
    "label": "# Life Regeneration per second",
-   "text": "(18.1-23) Life Regeneration per second"
+   "text": "(18.1-23) Life Regeneration per second",
+   "rolls": [
+    {
+     "stat": "# Life Regeneration per second",
+     "min": 1086,
+     "max": 1380,
+     "per": 60
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -425,7 +877,15 @@
    "level": 48,
    "weight": 1000,
    "label": "#% increased Energy Shield Recharge Rate",
-   "text": "(16-19)% increased Energy Shield Recharge Rate"
+   "text": "(16-19)% increased Energy Shield Recharge Rate",
+   "rolls": [
+    {
+     "stat": "#% increased Energy Shield Recharge Rate",
+     "min": 16,
+     "max": 19,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -433,7 +893,15 @@
    "level": 3,
    "weight": 1000,
    "label": "#% increased Rarity of Items found",
-   "text": "(6-10)% increased Rarity of Items found"
+   "text": "(6-10)% increased Rarity of Items found",
+   "rolls": [
+    {
+     "stat": "#% increased Rarity of Items found",
+     "min": 6,
+     "max": 10,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -441,7 +909,15 @@
    "level": 24,
    "weight": 1000,
    "label": "#% increased Rarity of Items found",
-   "text": "(11-14)% increased Rarity of Items found"
+   "text": "(11-14)% increased Rarity of Items found",
+   "rolls": [
+    {
+     "stat": "#% increased Rarity of Items found",
+     "min": 11,
+     "max": 14,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -449,7 +925,15 @@
    "level": 40,
    "weight": 1000,
    "label": "#% increased Rarity of Items found",
-   "text": "(15-18)% increased Rarity of Items found"
+   "text": "(15-18)% increased Rarity of Items found",
+   "rolls": [
+    {
+     "stat": "#% increased Rarity of Items found",
+     "min": 15,
+     "max": 18,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -457,7 +941,15 @@
    "level": 24,
    "weight": 750,
    "label": "#% reduced Attribute Requirements",
-   "text": "15% reduced Attribute Requirements"
+   "text": "15% reduced Attribute Requirements",
+   "rolls": [
+    {
+     "stat": "#% reduced Attribute Requirements",
+     "min": 15,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -465,7 +957,15 @@
    "level": 32,
    "weight": 750,
    "label": "#% reduced Attribute Requirements",
-   "text": "20% reduced Attribute Requirements"
+   "text": "20% reduced Attribute Requirements",
+   "rolls": [
+    {
+     "stat": "#% reduced Attribute Requirements",
+     "min": 20,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -473,7 +973,15 @@
    "level": 40,
    "weight": 750,
    "label": "#% reduced Attribute Requirements",
-   "text": "25% reduced Attribute Requirements"
+   "text": "25% reduced Attribute Requirements",
+   "rolls": [
+    {
+     "stat": "#% reduced Attribute Requirements",
+     "min": 25,
+     "max": 25,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -481,7 +989,15 @@
    "level": 52,
    "weight": 750,
    "label": "#% reduced Attribute Requirements",
-   "text": "30% reduced Attribute Requirements"
+   "text": "30% reduced Attribute Requirements",
+   "rolls": [
+    {
+     "stat": "#% reduced Attribute Requirements",
+     "min": 30,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -489,7 +1005,15 @@
    "level": 60,
    "weight": 750,
    "label": "#% reduced Attribute Requirements",
-   "text": "35% reduced Attribute Requirements"
+   "text": "35% reduced Attribute Requirements",
+   "rolls": [
+    {
+     "stat": "#% reduced Attribute Requirements",
+     "min": 35,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -497,7 +1021,15 @@
    "level": 20,
    "weight": 500,
    "label": "#% reduced Chill Duration on you",
-   "text": "(36-40)% reduced Chill Duration on you"
+   "text": "(36-40)% reduced Chill Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Chill Duration on you",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -505,7 +1037,15 @@
    "level": 36,
    "weight": 500,
    "label": "#% reduced Chill Duration on you",
-   "text": "(41-45)% reduced Chill Duration on you"
+   "text": "(41-45)% reduced Chill Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Chill Duration on you",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -513,7 +1053,15 @@
    "level": 49,
    "weight": 500,
    "label": "#% reduced Chill Duration on you",
-   "text": "(46-50)% reduced Chill Duration on you"
+   "text": "(46-50)% reduced Chill Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Chill Duration on you",
+     "min": 46,
+     "max": 50,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -521,7 +1069,15 @@
    "level": 63,
    "weight": 500,
    "label": "#% reduced Chill Duration on you",
-   "text": "(51-55)% reduced Chill Duration on you"
+   "text": "(51-55)% reduced Chill Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Chill Duration on you",
+     "min": 51,
+     "max": 55,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -529,7 +1085,15 @@
    "level": 75,
    "weight": 500,
    "label": "#% reduced Chill Duration on you",
-   "text": "(56-60)% reduced Chill Duration on you"
+   "text": "(56-60)% reduced Chill Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Chill Duration on you",
+     "min": 56,
+     "max": 60,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -537,7 +1101,15 @@
    "level": 20,
    "weight": 500,
    "label": "#% reduced Freeze Duration on you",
-   "text": "(36-40)% reduced Freeze Duration on you"
+   "text": "(36-40)% reduced Freeze Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Freeze Duration on you",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -545,7 +1117,15 @@
    "level": 36,
    "weight": 500,
    "label": "#% reduced Freeze Duration on you",
-   "text": "(41-45)% reduced Freeze Duration on you"
+   "text": "(41-45)% reduced Freeze Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Freeze Duration on you",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -553,7 +1133,15 @@
    "level": 49,
    "weight": 500,
    "label": "#% reduced Freeze Duration on you",
-   "text": "(46-50)% reduced Freeze Duration on you"
+   "text": "(46-50)% reduced Freeze Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Freeze Duration on you",
+     "min": 46,
+     "max": 50,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -561,7 +1149,15 @@
    "level": 63,
    "weight": 500,
    "label": "#% reduced Freeze Duration on you",
-   "text": "(51-55)% reduced Freeze Duration on you"
+   "text": "(51-55)% reduced Freeze Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Freeze Duration on you",
+     "min": 51,
+     "max": 55,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -569,7 +1165,15 @@
    "level": 75,
    "weight": 500,
    "label": "#% reduced Freeze Duration on you",
-   "text": "(56-60)% reduced Freeze Duration on you"
+   "text": "(56-60)% reduced Freeze Duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Freeze Duration on you",
+     "min": 56,
+     "max": 60,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -577,7 +1181,15 @@
    "level": 20,
    "weight": 500,
    "label": "#% reduced Shock duration on you",
-   "text": "(36-40)% reduced Shock duration on you"
+   "text": "(36-40)% reduced Shock duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Shock duration on you",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -585,7 +1197,15 @@
    "level": 36,
    "weight": 500,
    "label": "#% reduced Shock duration on you",
-   "text": "(41-45)% reduced Shock duration on you"
+   "text": "(41-45)% reduced Shock duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Shock duration on you",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -593,7 +1213,15 @@
    "level": 49,
    "weight": 500,
    "label": "#% reduced Shock duration on you",
-   "text": "(46-50)% reduced Shock duration on you"
+   "text": "(46-50)% reduced Shock duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Shock duration on you",
+     "min": 46,
+     "max": 50,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -601,7 +1229,15 @@
    "level": 63,
    "weight": 500,
    "label": "#% reduced Shock duration on you",
-   "text": "(51-55)% reduced Shock duration on you"
+   "text": "(51-55)% reduced Shock duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Shock duration on you",
+     "min": 51,
+     "max": 55,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -609,7 +1245,15 @@
    "level": 75,
    "weight": 500,
    "label": "#% reduced Shock duration on you",
-   "text": "(56-60)% reduced Shock duration on you"
+   "text": "(56-60)% reduced Shock duration on you",
+   "rolls": [
+    {
+     "stat": "#% reduced Shock duration on you",
+     "min": 56,
+     "max": 60,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -617,7 +1261,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(5-8) to Intelligence"
+   "text": "+(5-8) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 5,
+     "max": 8,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -625,7 +1277,15 @@
    "level": 11,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(9-12) to Intelligence"
+   "text": "+(9-12) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 9,
+     "max": 12,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -633,7 +1293,15 @@
    "level": 22,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(13-16) to Intelligence"
+   "text": "+(13-16) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 13,
+     "max": 16,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -641,7 +1309,15 @@
    "level": 33,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(17-20) to Intelligence"
+   "text": "+(17-20) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 17,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -649,7 +1325,15 @@
    "level": 44,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(21-24) to Intelligence"
+   "text": "+(21-24) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 21,
+     "max": 24,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -657,7 +1341,15 @@
    "level": 55,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(25-27) to Intelligence"
+   "text": "+(25-27) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 25,
+     "max": 27,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -665,7 +1357,15 @@
    "level": 66,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(28-30) to Intelligence"
+   "text": "+(28-30) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 28,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -673,7 +1373,15 @@
    "level": 74,
    "weight": 1000,
    "label": "+# to Intelligence",
-   "text": "+(31-33) to Intelligence"
+   "text": "+(31-33) to Intelligence",
+   "rolls": [
+    {
+     "stat": "+# to Intelligence",
+     "min": 31,
+     "max": 33,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -681,7 +1389,15 @@
    "level": 1,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(6-11) to Stun Threshold"
+   "text": "+(6-11) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 6,
+     "max": 11,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -689,7 +1405,15 @@
    "level": 8,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(12-29) to Stun Threshold"
+   "text": "+(12-29) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 12,
+     "max": 29,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -697,7 +1421,15 @@
    "level": 15,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(30-49) to Stun Threshold"
+   "text": "+(30-49) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 30,
+     "max": 49,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -705,7 +1437,15 @@
    "level": 22,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(50-72) to Stun Threshold"
+   "text": "+(50-72) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 50,
+     "max": 72,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -713,7 +1453,15 @@
    "level": 29,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(73-97) to Stun Threshold"
+   "text": "+(73-97) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 73,
+     "max": 97,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -721,7 +1469,15 @@
    "level": 36,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(98-124) to Stun Threshold"
+   "text": "+(98-124) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 98,
+     "max": 124,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -729,7 +1485,15 @@
    "level": 45,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(125-163) to Stun Threshold"
+   "text": "+(125-163) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 125,
+     "max": 163,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -737,7 +1501,15 @@
    "level": 54,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(164-206) to Stun Threshold"
+   "text": "+(164-206) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 164,
+     "max": 206,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -745,7 +1517,15 @@
    "level": 63,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(207-253) to Stun Threshold"
+   "text": "+(207-253) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 207,
+     "max": 253,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -753,7 +1533,15 @@
    "level": 72,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(254-304) to Stun Threshold"
+   "text": "+(254-304) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 254,
+     "max": 304,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -761,7 +1549,15 @@
    "level": 80,
    "weight": 800,
    "label": "+# to Stun Threshold",
-   "text": "+(305-352) to Stun Threshold"
+   "text": "+(305-352) to Stun Threshold",
+   "rolls": [
+    {
+     "stat": "+# to Stun Threshold",
+     "min": 305,
+     "max": 352,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -769,7 +1565,15 @@
    "level": 16,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(4-7)% to Chaos Resistance"
+   "text": "+(4-7)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 4,
+     "max": 7,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -777,7 +1581,15 @@
    "level": 30,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(8-11)% to Chaos Resistance"
+   "text": "+(8-11)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 8,
+     "max": 11,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -785,7 +1597,15 @@
    "level": 44,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(12-15)% to Chaos Resistance"
+   "text": "+(12-15)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 12,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -793,7 +1613,15 @@
    "level": 56,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(16-19)% to Chaos Resistance"
+   "text": "+(16-19)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 16,
+     "max": 19,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -801,7 +1629,15 @@
    "level": 68,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(20-23)% to Chaos Resistance"
+   "text": "+(20-23)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 20,
+     "max": 23,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -809,7 +1645,15 @@
    "level": 81,
    "weight": 250,
    "label": "+#% to Chaos Resistance",
-   "text": "+(24-27)% to Chaos Resistance"
+   "text": "+(24-27)% to Chaos Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Chaos Resistance",
+     "min": 24,
+     "max": 27,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -817,7 +1661,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(6-10)% to Cold Resistance"
+   "text": "+(6-10)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 6,
+     "max": 10,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -825,7 +1677,15 @@
    "level": 14,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(11-15)% to Cold Resistance"
+   "text": "+(11-15)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 11,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -833,7 +1693,15 @@
    "level": 26,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(16-20)% to Cold Resistance"
+   "text": "+(16-20)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 16,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -841,7 +1709,15 @@
    "level": 38,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(21-25)% to Cold Resistance"
+   "text": "+(21-25)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 21,
+     "max": 25,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -849,7 +1725,15 @@
    "level": 50,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(26-30)% to Cold Resistance"
+   "text": "+(26-30)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 26,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -857,7 +1741,15 @@
    "level": 60,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(31-35)% to Cold Resistance"
+   "text": "+(31-35)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 31,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -865,7 +1757,15 @@
    "level": 71,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(36-40)% to Cold Resistance"
+   "text": "+(36-40)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -873,7 +1773,15 @@
    "level": 82,
    "weight": 1000,
    "label": "+#% to Cold Resistance",
-   "text": "+(41-45)% to Cold Resistance"
+   "text": "+(41-45)% to Cold Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Cold Resistance",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -881,7 +1789,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(6-10)% to Fire Resistance"
+   "text": "+(6-10)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 6,
+     "max": 10,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -889,7 +1805,15 @@
    "level": 12,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(11-15)% to Fire Resistance"
+   "text": "+(11-15)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 11,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -897,7 +1821,15 @@
    "level": 24,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(16-20)% to Fire Resistance"
+   "text": "+(16-20)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 16,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -905,7 +1837,15 @@
    "level": 36,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(21-25)% to Fire Resistance"
+   "text": "+(21-25)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 21,
+     "max": 25,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -913,7 +1853,15 @@
    "level": 48,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(26-30)% to Fire Resistance"
+   "text": "+(26-30)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 26,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -921,7 +1869,15 @@
    "level": 60,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(31-35)% to Fire Resistance"
+   "text": "+(31-35)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 31,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -929,7 +1885,15 @@
    "level": 71,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(36-40)% to Fire Resistance"
+   "text": "+(36-40)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -937,7 +1901,15 @@
    "level": 82,
    "weight": 1000,
    "label": "+#% to Fire Resistance",
-   "text": "+(41-45)% to Fire Resistance"
+   "text": "+(41-45)% to Fire Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Fire Resistance",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -945,7 +1917,15 @@
    "level": 1,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(6-10)% to Lightning Resistance"
+   "text": "+(6-10)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 6,
+     "max": 10,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -953,7 +1933,15 @@
    "level": 13,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(11-15)% to Lightning Resistance"
+   "text": "+(11-15)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 11,
+     "max": 15,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -961,7 +1949,15 @@
    "level": 25,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(16-20)% to Lightning Resistance"
+   "text": "+(16-20)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 16,
+     "max": 20,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -969,7 +1965,15 @@
    "level": 37,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(21-25)% to Lightning Resistance"
+   "text": "+(21-25)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 21,
+     "max": 25,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -977,7 +1981,15 @@
    "level": 49,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(26-30)% to Lightning Resistance"
+   "text": "+(26-30)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 26,
+     "max": 30,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -985,7 +1997,15 @@
    "level": 60,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(31-35)% to Lightning Resistance"
+   "text": "+(31-35)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 31,
+     "max": 35,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -993,7 +2013,15 @@
    "level": 71,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(36-40)% to Lightning Resistance"
+   "text": "+(36-40)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 36,
+     "max": 40,
+     "per": 1
+    }
+   ]
   },
   {
    "side": "suffix",
@@ -1001,7 +2029,15 @@
    "level": 82,
    "weight": 1000,
    "label": "+#% to Lightning Resistance",
-   "text": "+(41-45)% to Lightning Resistance"
+   "text": "+(41-45)% to Lightning Resistance",
+   "rolls": [
+    {
+     "stat": "+#% to Lightning Resistance",
+     "min": 41,
+     "max": 45,
+     "per": 1
+    }
+   ]
   }
  ]
 }

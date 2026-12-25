@@ -2,10 +2,24 @@
 
 use poe1::api::Mass;
 use poe1::currency::Fraction;
-use poe2::{Goal, GoalView, Group, ModView, Pool, RollView, RowView, SideView, StepView, Want};
+use poe2::{Block, GoalRequest, GoalView, Kind, Line, ModView, Pool, RollView, SideView, Strength};
+
+const SPEED: &str = "#% increased Movement Speed";
+const LIFE: &str = "+# to maximum Life";
+const FIRE: &str = "+#% to Fire Resistance";
+const COLD: &str = "+#% to Cold Resistance";
+const LIGHTNING: &str = "+#% to Lightning Resistance";
+const CHAOS: &str = "+#% to Chaos Resistance";
+const STUN: &str = "+# to Stun Threshold";
+const REGENERATION: &str = "# Life Regeneration per second";
+
+fn roll_with(item_level: u32, strength: Strength) -> RollView {
+    let pool = Pool::boots().unwrap();
+    pool.transmute(item_level, strength).unwrap()
+}
 
 fn roll(item_level: u32) -> RollView {
-    Pool::boots().unwrap().transmute(item_level).unwrap()
+    roll_with(item_level, Strength::Normal)
 }
 
 fn kind<'a>(side: &'a SideView, label: &str) -> &'a ModView {
@@ -44,16 +58,16 @@ fn the_whole_pool_at_82() {
 #[test]
 fn known_chances_at_82() {
     let view = roll(82);
-    let life = kind(&view.prefixes, "+# to maximum Life");
+    let life = kind(&view.prefixes, LIFE);
     assert_eq!(life.chance.exact, "180/2191");
-    let speed = kind(&view.prefixes, "#% increased Movement Speed");
+    let speed = kind(&view.prefixes, SPEED);
     assert_eq!(speed.chance.exact, "120/2191");
     assert_eq!(speed.tiers[0].text, "35% increased Movement Speed");
     assert_eq!(speed.tiers[0].level, 82);
     assert_eq!(speed.tiers[0].chance.exact, "20/2191");
-    let stun = kind(&view.suffixes, "+# to Stun Threshold");
+    let stun = kind(&view.suffixes, STUN);
     assert_eq!(stun.chance.exact, "176/2191");
-    let chaos = kind(&view.suffixes, "+#% to Chaos Resistance");
+    let chaos = kind(&view.suffixes, CHAOS);
     assert_eq!(chaos.chance.exact, "30/2191");
 }
 
@@ -62,30 +76,33 @@ fn the_item_level_gates_the_pool() {
     let outcomes = [1, 20, 81, 82, 100].map(|level| roll(level).outcomes);
     assert_eq!(outcomes, [10, 35, 121, 125, 125]);
     let speed = &roll(81).prefixes;
-    assert_eq!(
-        kind(speed, "#% increased Movement Speed").tiers[0].level,
-        65
-    );
+    assert_eq!(kind(speed, SPEED).tiers[0].level, 65);
     let stun = &roll(1).suffixes;
-    assert_eq!(kind(stun, "+# to Stun Threshold").chance.exact, "4/49");
+    assert_eq!(kind(stun, STUN).chance.exact, "4/49");
 }
 
 #[test]
 fn every_chance_adds_to_one() {
     let pool = Pool::boots().unwrap();
-    for level in 1..=100 {
-        let view = pool.transmute(level).unwrap();
-        let kinds = || view.prefixes.mods.iter().chain(&view.suffixes.mods);
-        for kind in kinds() {
-            assert_eq!(
-                fraction(&kind.chance),
-                sum(kind.tiers.iter().map(|t| &t.chance)),
-                "{} at {level}",
-                kind.label
-            );
+    for (strength, from) in [
+        (Strength::Normal, 1),
+        (Strength::Greater, 44),
+        (Strength::Perfect, 70),
+    ] {
+        for level in from..=100 {
+            let view = pool.transmute(level, strength).unwrap();
+            let kinds = || view.prefixes.mods.iter().chain(&view.suffixes.mods);
+            for kind in kinds() {
+                assert_eq!(
+                    fraction(&kind.chance),
+                    sum(kind.tiers.iter().map(|t| &t.chance)),
+                    "{} at {level}, {strength:?}",
+                    kind.label
+                );
+            }
+            let all = sum(kinds().flat_map(|k| &k.tiers).map(|t| &t.chance));
+            assert!(all.is_one(), "level {level}, {strength:?}: {all}");
         }
-        let all = sum(kinds().flat_map(|k| &k.tiers).map(|t| &t.chance));
-        assert!(all.is_one(), "level {level}: {all}");
     }
 }
 
@@ -94,7 +111,7 @@ fn bad_levels_are_refused() {
     let pool = Pool::boots().unwrap();
     for level in [0, 101] {
         assert_eq!(
-            pool.transmute(level).unwrap_err(),
+            pool.transmute(level, Strength::Normal).unwrap_err(),
             "Item level must be a whole number from 1 to 100."
         );
     }
@@ -106,7 +123,7 @@ fn a_placeholder_weight_is_refused() {
         format!(
             r##"{{"patch": "p", "weightsUrl": "u", "weightsFetched": "d", "mods": [
                 {{"side": "prefix", "name": "Hale", "level": 1, {weight}
-                  "label": "+# to maximum Life", "text": "+5 to maximum Life"}}]}}"##
+                  "label": "+# to maximum Life", "text": "+5 to maximum Life", "rolls": []}}]}}"##
         )
     };
     assert!(Pool::from_json(&json(r#""weight": 2,"#)).is_ok());
@@ -127,165 +144,220 @@ fn no_markup_reaches_the_page() {
     }
 }
 
-const SPEED: &str = "#% increased Movement Speed";
-const LIFE: &str = "+# to maximum Life";
-const CHAOS: &str = "+#% to Chaos Resistance";
-
-fn group(wants: &[(&str, u32)]) -> Group {
-    let want = |&(label, min_level): &(&str, u32)| Want {
-        label: label.to_string(),
-        min_level,
-    };
-    wants.iter().map(want).collect()
-}
-
-fn meet(item_level: u32, prefix: Vec<Group>, suffix: Vec<Group>) -> GoalView {
-    let goal = Goal { prefix, suffix };
-    Pool::boots().unwrap().goal(item_level, &goal).unwrap()
-}
-
-/// The level of a kind's second-best tier, so a floor there takes the top two.
-fn second(side: &SideView, label: &str) -> u32 {
-    kind(side, label).tiers[1].level
-}
-
-fn row(step: &StepView, prefix: Option<usize>, suffix: Option<usize>) -> &RowView {
-    let found = |r: &&RowView| (r.prefix, r.suffix) == (prefix, suffix);
-    step.rows.iter().find(found).unwrap()
-}
-
-/// Speed or life, with elemental or chaos resistance: the top two tiers of each.
-fn worked_example() -> GoalView {
-    let view = roll(82);
-    let suffix = |label| (label, second(&view.suffixes, label));
-    meet(
-        82,
-        vec![
-            group(&[(SPEED, second(&view.prefixes, SPEED))]),
-            group(&[(LIFE, second(&view.prefixes, LIFE))]),
-        ],
-        vec![
-            group(&[
-                suffix("+#% to Fire Resistance"),
-                suffix("+#% to Cold Resistance"),
-                suffix("+#% to Lightning Resistance"),
-            ]),
-            group(&[suffix(CHAOS)]),
-        ],
-    )
-}
+/// Item level, orb, outcomes, prefix chance, movement speed's chance and tier levels.
+type OrbCase = (
+    u32,
+    Strength,
+    usize,
+    &'static str,
+    &'static str,
+    &'static [u32],
+);
 
 #[test]
-fn a_goal_opens_into_its_combinations() {
-    let both = worked_example().augmentation;
-    assert_eq!(both.rows.len(), 4);
-    for prefix in [Some(0), Some(1)] {
-        assert_eq!(row(&both, prefix, Some(0)).chance.exact, "20/4807");
-        assert_eq!(row(&both, prefix, Some(1)).chance.exact, "5/14421");
+fn stronger_orbs_drop_the_low_tiers() {
+    let cases: [OrbCase; 5] = [
+        (82, Strength::Greater, 58, "18/49", "3/49", &[82, 65, 46]),
+        (82, Strength::Perfect, 23, "20/67", "10/201", &[82]),
+        // No speed tier from level 70 up can roll below item level 82, so the best one does.
+        (81, Strength::Perfect, 20, "20/57", "10/171", &[65]),
+        (70, Strength::Perfect, 19, "60/163", "10/163", &[65]),
+        (44, Strength::Greater, 18, "20/51", "10/153", &[33]),
+    ];
+    for (level, strength, outcomes, prefixes, chance, tiers) in cases {
+        let view = roll_with(level, strength);
+        assert_eq!(view.outcomes, outcomes, "{strength:?} at {level}");
+        assert_eq!(view.prefixes.chance.exact, prefixes);
+        let speed = kind(&view.prefixes, SPEED);
+        assert_eq!(speed.chance.exact, chance);
+        let levels: Vec<u32> = speed.tiers.iter().map(|t| t.level).collect();
+        assert_eq!(levels, tiers);
     }
-    assert_eq!(both.chance.exact, "130/14421");
-    assert_eq!(both.chance.percent, "0.901463");
 }
 
 #[test]
-fn the_rows_add_up_to_the_total() {
-    let goal = worked_example();
-    for step in [&goal.transmutation, &goal.augmentation] {
-        assert_eq!(
-            fraction(&step.chance),
-            sum(step.rows.iter().map(|r| &r.chance))
-        );
-    }
-    // One modifier: the four groups' weights over the whole pool, with no product.
-    assert_eq!(goal.transmutation.rows.len(), 4);
-    assert_eq!(goal.transmutation.chance.exact, "30/313");
-}
-
-/// The product against both orders of the two orbs, modifier by modifier.
-#[test]
-fn the_product_matches_playing_both_orbs_out() {
-    let view = roll(82);
-    let number = |mass: &Mass| {
-        let f = fraction(mass);
-        f.num() as f64 / f.den() as f64
-    };
-    let list = |side: &SideView, wanted: &[&str]| -> Vec<(f64, bool)> {
-        let tiers = side.mods.iter().flat_map(|kind| {
-            let top = |at| at < 2 && wanted.contains(&kind.label.as_str());
-            let tiers = kind.tiers.iter().enumerate();
-            tiers.map(move |(at, tier)| (number(&tier.chance), top(at)))
-        });
-        tiers.collect()
-    };
-    let prefixes = list(&view.prefixes, &[SPEED, LIFE]);
-    let suffixes = list(
-        &view.suffixes,
-        &[
-            "+#% to Fire Resistance",
-            "+#% to Cold Resistance",
-            "+#% to Lightning Resistance",
-            CHAOS,
-        ],
-    );
-    let (p_side, s_side) = (number(&view.prefixes.chance), number(&view.suffixes.chance));
-    let mut met = 0.0;
-    for &(p, p_wanted) in &prefixes {
-        for &(s, s_wanted) in &suffixes {
-            if p_wanted && s_wanted {
-                met += p * (s / s_side) + s * (p / p_side);
-            }
-        }
-    }
-    let goal = number(&worked_example().augmentation.chance);
-    assert!((met - goal).abs() < 1e-12, "{met} against {goal}");
-}
-
-#[test]
-fn a_modifier_in_two_groups_counts_once() {
-    let any = meet(82, vec![group(&[(SPEED, 1)])], vec![]);
-    let split = meet(
-        82,
-        vec![group(&[(SPEED, 65)]), group(&[(SPEED, 1)])],
-        vec![],
-    );
-    assert_eq!(split.augmentation.chance, any.augmentation.chance);
-    // Six tiers of equal weight: two in the first group, the other four in the second.
-    assert_eq!(any.augmentation.chance.exact, "3/22");
-    let rows = &split.augmentation;
-    assert_eq!(row(rows, Some(0), None).chance.exact, "1/22");
-    assert_eq!(row(rows, Some(1), None).chance.exact, "1/11");
-}
-
-#[test]
-fn a_position_without_groups_takes_anything() {
-    let nothing = meet(82, vec![], vec![]);
-    assert_eq!(nothing.augmentation.chance.exact, "1/1");
-    assert!(nothing.transmutation.rows.is_empty());
-    let chaos = meet(82, vec![], vec![group(&[(CHAOS, 1)])]);
-    assert_eq!(chaos.transmutation.chance.exact, "30/2191");
-    assert_eq!(chaos.augmentation.chance.exact, "10/437");
-}
-
-#[test]
-fn a_tier_above_the_item_level_never_rolls() {
-    let goal = meet(81, vec![group(&[(SPEED, 82)])], vec![]);
-    assert!(fraction(&goal.transmutation.chance).is_zero());
-    assert!(fraction(&goal.augmentation.chance).is_zero());
-}
-
-#[test]
-fn a_goal_the_boots_cannot_have_is_refused() {
+fn an_item_under_the_minimum_level_cannot_take_the_orb() {
     let pool = Pool::boots().unwrap();
-    // Life is a prefix, so it cannot fill the suffix.
-    let goal = Goal {
-        prefix: vec![],
-        suffix: vec![group(&[(LIFE, 1)])],
+    assert_eq!(
+        pool.transmute(69, Strength::Perfect).unwrap_err(),
+        "A Perfect Orb of Transmutation needs an item level of at least 70."
+    );
+    assert_eq!(
+        pool.transmute(43, Strength::Greater).unwrap_err(),
+        "A Greater Orb of Transmutation needs an item level of at least 44."
+    );
+    let request = GoalRequest {
+        item_level: 69,
+        transmutation: Strength::Normal,
+        augmentation: Strength::Perfect,
+        blocks: vec![],
     };
-    let refusal = pool.goal(82, &goal).unwrap_err();
-    assert!(refusal.contains("is not a Suffix"), "{refusal}");
-    let goal = Goal {
-        prefix: vec![],
-        suffix: vec![],
+    assert_eq!(
+        pool.goal(&request).unwrap_err(),
+        "A Perfect Orb of Augmentation needs an item level of at least 70."
+    );
+}
+
+#[test]
+fn every_stat_with_its_range() {
+    let stats = Pool::boots().unwrap().stats();
+    assert_eq!(stats.len(), 18);
+    for (stat, min, max) in [
+        (LIFE, 10.0, 159.0),
+        (CHAOS, 4.0, 27.0),
+        // The hybrid prefix has the lowest value and the suffix the highest.
+        (STUN, 6.0, 352.0),
+        (REGENERATION, 1.0, 23.0),
+    ] {
+        let view = stats.iter().find(|s| s.stat == stat).unwrap();
+        assert_eq!((view.min, view.max), (min, max), "{stat}");
+    }
+}
+
+/// Lines that each need a value.
+fn block(kind: Kind, min: f64, lines: &[(&str, Option<f64>)]) -> Block {
+    let line = |&(stat, min): &(&str, Option<f64>)| Line {
+        stat: stat.to_string(),
+        min,
+        weight: 1.0,
     };
-    assert!(pool.goal(0, &goal).is_err());
+    Block {
+        kind,
+        min,
+        lines: lines.iter().map(line).collect(),
+    }
+}
+
+/// Lines that each have a weight.
+fn total(min: f64, lines: &[(&str, f64)]) -> Block {
+    let line = |&(stat, weight): &(&str, f64)| Line {
+        stat: stat.to_string(),
+        min: None,
+        weight,
+    };
+    Block {
+        kind: Kind::Sum,
+        min,
+        lines: lines.iter().map(line).collect(),
+    }
+}
+
+/// Life or speed, with a resistance of 35 or more.
+fn example() -> Vec<Block> {
+    let high = Some(35.0);
+    vec![
+        block(Kind::Count, 1.0, &[(LIFE, None), (SPEED, None)]),
+        block(
+            Kind::Count,
+            1.0,
+            &[(FIRE, high), (COLD, high), (LIGHTNING, high), (CHAOS, high)],
+        ),
+    ]
+}
+
+/// The goal at item level 82.
+fn meet(transmutation: Strength, augmentation: Strength, blocks: Vec<Block>) -> GoalView {
+    let request = GoalRequest {
+        item_level: 82,
+        transmutation,
+        augmentation,
+        blocks,
+    };
+    Pool::boots().unwrap().goal(&request).unwrap()
+}
+
+fn plain(blocks: Vec<Block>) -> GoalView {
+    meet(Strength::Normal, Strength::Normal, blocks)
+}
+
+fn close(got: f64, (num, den): (u32, u32)) {
+    let want = f64::from(num) / f64::from(den);
+    assert!((got - want).abs() < 1e-12, "{got} against {num}/{den}");
+}
+
+type Share = (u32, u32);
+
+fn check(view: &GoalView, after_one: Share, alive: Share, hit: Share, rows: usize) {
+    close(view.hit_after_one, after_one);
+    close(view.alive_after_one, alive);
+    close(view.hit, hit);
+    assert_eq!(view.rows.len(), rows);
+}
+
+const NEVER: Share = (0, 1);
+
+#[test]
+fn life_or_speed_with_a_high_resistance() {
+    let view = plain(example());
+    check(&view, NEVER, (432, 2191), (15, 437), 6);
+    let rows: f64 = view.rows.iter().map(|row| row.chance).sum();
+    assert!((rows - view.hit).abs() < 1e-12);
+    // Chaos stops at 27, so only the three elements are left.
+    assert!(view.rows.iter().all(|row| row.suffix != CHAOS));
+
+    let perfect = meet(Strength::Perfect, Strength::Perfect, example());
+    check(&perfect, NEVER, (80, 201), (20, 141), 6);
+    let mixed = meet(Strength::Perfect, Strength::Normal, example());
+    check(&mixed, NEVER, (80, 201), (108005, 966207), 6);
+}
+
+#[test]
+fn a_sum_weighs_the_values() {
+    let view = plain(vec![total(90.0, &[(SPEED, 2.0), (FIRE, 1.0)])]);
+    check(&view, NEVER, (164, 2191), (16, 4807), 1);
+    // 30 speed is already 60, with any suffix.
+    let view = plain(vec![total(60.0, &[(SPEED, 2.0), (LIFE, 0.25)])]);
+    check(&view, (40, 2191), (193, 313), (1, 22), 13);
+}
+
+#[test]
+fn and_or_and_count() {
+    let speed = (SPEED, Some(30.0));
+    let view = plain(vec![block(Kind::And, 0.0, &[speed, (FIRE, Some(31.0))])]);
+    check(&view, NEVER, (100, 2191), (10, 4807), 1);
+    let view = plain(vec![block(Kind::Or, 0.0, &[(REGENERATION, Some(20.0))])]);
+    check(&view, (724, 129269), (52644, 129269), (724, 77349), 6);
+    let lines = [
+        speed,
+        (LIFE, Some(100.0)),
+        (FIRE, Some(35.0)),
+        (COLD, Some(35.0)),
+    ];
+    let view = plain(vec![block(Kind::Count, 2.0, &lines)]);
+    check(&view, NEVER, (188, 2191), (10, 1311), 4);
+}
+
+/// No single modifier gives 400, but the hybrid prefix and the suffix together can.
+#[test]
+fn a_stat_adds_up_over_both_modifiers() {
+    let view = plain(vec![block(Kind::And, 0.0, &[(STUN, Some(400.0))])]);
+    check(&view, NEVER, (97096, 2570043), (3428, 5638611), 1);
+}
+
+#[test]
+fn a_value_above_every_tier_never_hits() {
+    let view = plain(vec![block(Kind::Or, 0.0, &[(CHAOS, Some(35.0))])]);
+    check(&view, NEVER, NEVER, NEVER, 0);
+}
+
+#[test]
+fn no_blocks_take_anything() {
+    close(plain(vec![]).hit, (1, 1));
+}
+
+#[test]
+fn a_block_the_engine_cannot_read_is_refused() {
+    let pool = Pool::boots().unwrap();
+    let refusal = |lines: &[(&str, Option<f64>)]| {
+        let request = GoalRequest {
+            item_level: 82,
+            transmutation: Strength::Normal,
+            augmentation: Strength::Normal,
+            blocks: vec![block(Kind::And, 0.0, lines)],
+        };
+        pool.goal(&request).unwrap_err()
+    };
+    assert_eq!(refusal(&[]), "A block needs at least one line.");
+    let unknown = refusal(&[("+# to Spirit", None)]);
+    assert!(unknown.contains("is not a stat"), "{unknown}");
 }

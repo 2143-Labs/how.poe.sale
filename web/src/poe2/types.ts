@@ -38,36 +38,56 @@ export interface SourceView {
   weightsFetched: string
 }
 
-/** The magic item wanted. A position takes any of its groups; one with none takes anything. */
-export interface Goal {
-  prefix: Group[]
-  suffix: Group[]
+/** Which version of an orb is used. */
+export type Strength = 'normal' | 'greater' | 'perfect'
+
+/** Every line, any line, at least `min` lines, or values times weights adding up to `min`. */
+export type Kind = 'and' | 'or' | 'count' | 'sum'
+
+/** A craft and the item it should make: every block has to pass. */
+export interface GoalRequest {
+  itemLevel: number
+  transmutation: Strength
+  augmentation: Strength
+  blocks: Block[]
 }
 
-export type Group = Want[]
+export interface Block {
+  kind: Kind
+  /** Only `count` and `sum` read it. */
+  min: number
+  lines: Line[]
+}
 
-/** One kind of modifier, at the tier that needs `minLevel` or a better one. */
-export interface Want {
-  label: string
-  minLevel: number
+export interface Line {
+  /** The stat's text, with `#` for the number. */
+  stat: string
+  /** The lowest value that passes; null takes any. `sum` ignores it. */
+  min: number | null
+  /** What one point of the stat is worth. Only `sum` reads it. */
+  weight: number
 }
 
 export interface GoalView {
-  /** After the Orb of Transmutation: its one modifier is in one of the groups. */
-  transmutation: StepView
-  /** After an Orb of Augmentation too: both positions are as wanted. */
-  augmentation: StepView
-}
-
-export interface StepView {
-  chance: Mass
-  /** Likeliest first; they add up to `chance`. */
+  /** After the Orb of Transmutation alone, the item already passes. */
+  hitAfterOne: number
+  /** After the Orb of Transmutation, the Orb of Augmentation can still make it pass. */
+  aliveAfterOne: number
+  /** After both orbs, the item passes. */
+  hit: number
+  /** `hit` by the two kinds of modifier on the item, likeliest first. */
   rows: RowView[]
 }
 
-/** Each group by its place in the goal; null is a position no group fills. */
 export interface RowView {
-  prefix: number | null
-  suffix: number | null
-  chance: Mass
+  prefix: string
+  suffix: string
+  chance: number
+}
+
+/** A stat a block can name, and the lowest and highest value one modifier gives it. */
+export interface StatView {
+  stat: string
+  min: number
+  max: number
 }

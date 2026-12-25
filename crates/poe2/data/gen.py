@@ -31,6 +31,7 @@ HASHES = {
 }
 PAGE = "https://poe2db.tw/us/Boots_int"
 SIDES = {"1": "prefix", "2": "suffix"}
+NUMBER = r"\([\d.]+-[\d.]+\)|\d+(?:\.\d+)?"
 
 
 def fetch(url):
@@ -75,6 +76,23 @@ def spawns(mod, tags):
     return next((s["weight"] for s in mod["spawn_weights"] if s["tag"] in tags), 0) > 0
 
 
+def rolls(id, mod, text):
+    """The whole numbers each line of a modifier rolls, both ends included. Shown value = number / per."""
+    lines = text.split("\n")
+    if len(lines) != len(mod["stats"]):
+        sys.exit(f"{id}: {len(lines)} lines for {len(mod['stats'])} stats")
+    out = []
+    for line, stat in zip(lines, mod["stats"]):
+        per = 60 if stat["id"].endswith("_per_minute") else 1
+        # A "reduced" stat is stored negative and shown positive.
+        low, high = sorted((abs(stat["min"]), abs(stat["max"])))
+        shown = [float(n) for n in re.findall(r"[\d.]+", re.search(NUMBER, line)[0])]
+        if [round(low / per, 1), round(high / per, 1)] != [shown[0], shown[-1]]:
+            sys.exit(f"{id}: {line!r} does not show {low} to {high} per {per}")
+        out.append({"stat": re.sub(NUMBER, "#", line), "min": low, "max": high, "per": per})
+    return out
+
+
 def pool():
     source = json.loads(WEIGHTS.read_text())
     weight = {}
@@ -105,7 +123,7 @@ def pool():
     for id in pools.pop():
         mod = mods[id]
         for family in mod["groups"]:
-            # `Pool::goal` multiplies the two sides' chances, which needs them to be independent.
+            # `Pool::goal` lets either side fill first, which needs the sides to share no family.
             if families.setdefault(family, mod["generation_type"]) != mod["generation_type"]:
                 sys.exit(f"{id}: family {family} is on both sides")
         key = (mod["generation_type"], mod["name"], mod["required_level"])
@@ -119,8 +137,9 @@ def pool():
                 "name": key[1],
                 "level": key[2],
                 "weight": weight.pop(key),
-                "label": re.sub(r"\([\d.]+-[\d.]+\)|\d+(?:\.\d+)?", "#", text),
+                "label": re.sub(NUMBER, "#", text),
                 "text": text,
+                "rolls": rolls(id, mod, text),
             }
         )
     if weight:
