@@ -2,7 +2,7 @@
 
 use poe1::api::Mass;
 use poe1::currency::Fraction;
-use poe2::{ModView, Pool, RollView, SideView};
+use poe2::{Goal, GoalView, Group, ModView, Pool, RollView, RowView, SideView, StepView, Want};
 
 fn roll(item_level: u32) -> RollView {
     Pool::boots().unwrap().transmute(item_level).unwrap()
@@ -125,4 +125,167 @@ fn no_markup_reaches_the_page() {
             assert!(!text.contains(['[', ']', '|']), "{text}");
         }
     }
+}
+
+const SPEED: &str = "#% increased Movement Speed";
+const LIFE: &str = "+# to maximum Life";
+const CHAOS: &str = "+#% to Chaos Resistance";
+
+fn group(wants: &[(&str, u32)]) -> Group {
+    let want = |&(label, min_level): &(&str, u32)| Want {
+        label: label.to_string(),
+        min_level,
+    };
+    wants.iter().map(want).collect()
+}
+
+fn meet(item_level: u32, prefix: Vec<Group>, suffix: Vec<Group>) -> GoalView {
+    let goal = Goal { prefix, suffix };
+    Pool::boots().unwrap().goal(item_level, &goal).unwrap()
+}
+
+/// The level of a kind's second-best tier, so a floor there takes the top two.
+fn second(side: &SideView, label: &str) -> u32 {
+    kind(side, label).tiers[1].level
+}
+
+fn row(step: &StepView, prefix: Option<usize>, suffix: Option<usize>) -> &RowView {
+    let found = |r: &&RowView| (r.prefix, r.suffix) == (prefix, suffix);
+    step.rows.iter().find(found).unwrap()
+}
+
+/// Speed or life, with elemental or chaos resistance: the top two tiers of each.
+fn worked_example() -> GoalView {
+    let view = roll(82);
+    let suffix = |label| (label, second(&view.suffixes, label));
+    meet(
+        82,
+        vec![
+            group(&[(SPEED, second(&view.prefixes, SPEED))]),
+            group(&[(LIFE, second(&view.prefixes, LIFE))]),
+        ],
+        vec![
+            group(&[
+                suffix("+#% to Fire Resistance"),
+                suffix("+#% to Cold Resistance"),
+                suffix("+#% to Lightning Resistance"),
+            ]),
+            group(&[suffix(CHAOS)]),
+        ],
+    )
+}
+
+#[test]
+fn a_goal_opens_into_its_combinations() {
+    let both = worked_example().augmentation;
+    assert_eq!(both.rows.len(), 4);
+    for prefix in [Some(0), Some(1)] {
+        assert_eq!(row(&both, prefix, Some(0)).chance.exact, "20/4807");
+        assert_eq!(row(&both, prefix, Some(1)).chance.exact, "5/14421");
+    }
+    assert_eq!(both.chance.exact, "130/14421");
+    assert_eq!(both.chance.percent, "0.901463");
+}
+
+#[test]
+fn the_rows_add_up_to_the_total() {
+    let goal = worked_example();
+    for step in [&goal.transmutation, &goal.augmentation] {
+        assert_eq!(
+            fraction(&step.chance),
+            sum(step.rows.iter().map(|r| &r.chance))
+        );
+    }
+    // One modifier: the four groups' weights over the whole pool, with no product.
+    assert_eq!(goal.transmutation.rows.len(), 4);
+    assert_eq!(goal.transmutation.chance.exact, "30/313");
+}
+
+/// The product against both orders of the two orbs, modifier by modifier.
+#[test]
+fn the_product_matches_playing_both_orbs_out() {
+    let view = roll(82);
+    let number = |mass: &Mass| {
+        let f = fraction(mass);
+        f.num() as f64 / f.den() as f64
+    };
+    let list = |side: &SideView, wanted: &[&str]| -> Vec<(f64, bool)> {
+        let tiers = side.mods.iter().flat_map(|kind| {
+            let top = |at| at < 2 && wanted.contains(&kind.label.as_str());
+            let tiers = kind.tiers.iter().enumerate();
+            tiers.map(move |(at, tier)| (number(&tier.chance), top(at)))
+        });
+        tiers.collect()
+    };
+    let prefixes = list(&view.prefixes, &[SPEED, LIFE]);
+    let suffixes = list(
+        &view.suffixes,
+        &[
+            "+#% to Fire Resistance",
+            "+#% to Cold Resistance",
+            "+#% to Lightning Resistance",
+            CHAOS,
+        ],
+    );
+    let (p_side, s_side) = (number(&view.prefixes.chance), number(&view.suffixes.chance));
+    let mut met = 0.0;
+    for &(p, p_wanted) in &prefixes {
+        for &(s, s_wanted) in &suffixes {
+            if p_wanted && s_wanted {
+                met += p * (s / s_side) + s * (p / p_side);
+            }
+        }
+    }
+    let goal = number(&worked_example().augmentation.chance);
+    assert!((met - goal).abs() < 1e-12, "{met} against {goal}");
+}
+
+#[test]
+fn a_modifier_in_two_groups_counts_once() {
+    let any = meet(82, vec![group(&[(SPEED, 1)])], vec![]);
+    let split = meet(
+        82,
+        vec![group(&[(SPEED, 65)]), group(&[(SPEED, 1)])],
+        vec![],
+    );
+    assert_eq!(split.augmentation.chance, any.augmentation.chance);
+    // Six tiers of equal weight: two in the first group, the other four in the second.
+    assert_eq!(any.augmentation.chance.exact, "3/22");
+    let rows = &split.augmentation;
+    assert_eq!(row(rows, Some(0), None).chance.exact, "1/22");
+    assert_eq!(row(rows, Some(1), None).chance.exact, "1/11");
+}
+
+#[test]
+fn a_position_without_groups_takes_anything() {
+    let nothing = meet(82, vec![], vec![]);
+    assert_eq!(nothing.augmentation.chance.exact, "1/1");
+    assert!(nothing.transmutation.rows.is_empty());
+    let chaos = meet(82, vec![], vec![group(&[(CHAOS, 1)])]);
+    assert_eq!(chaos.transmutation.chance.exact, "30/2191");
+    assert_eq!(chaos.augmentation.chance.exact, "10/437");
+}
+
+#[test]
+fn a_tier_above_the_item_level_never_rolls() {
+    let goal = meet(81, vec![group(&[(SPEED, 82)])], vec![]);
+    assert!(fraction(&goal.transmutation.chance).is_zero());
+    assert!(fraction(&goal.augmentation.chance).is_zero());
+}
+
+#[test]
+fn a_goal_the_boots_cannot_have_is_refused() {
+    let pool = Pool::boots().unwrap();
+    // Life is a prefix, so it cannot fill the suffix.
+    let goal = Goal {
+        prefix: vec![],
+        suffix: vec![group(&[(LIFE, 1)])],
+    };
+    let refusal = pool.goal(82, &goal).unwrap_err();
+    assert!(refusal.contains("is not a Suffix"), "{refusal}");
+    let goal = Goal {
+        prefix: vec![],
+        suffix: vec![],
+    };
+    assert!(pool.goal(0, &goal).is_err());
 }

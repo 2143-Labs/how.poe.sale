@@ -37,3 +37,37 @@ export interface SourceView {
   weightsUrl: string
   weightsFetched: string
 }
+
+/** The magic item wanted. A position takes any of its groups; one with none takes anything. */
+export interface Goal {
+  prefix: Group[]
+  suffix: Group[]
+}
+
+export type Group = Want[]
+
+/** One kind of modifier, at the tier that needs `minLevel` or a better one. */
+export interface Want {
+  label: string
+  minLevel: number
+}
+
+export interface GoalView {
+  /** After the Orb of Transmutation: its one modifier is in one of the groups. */
+  transmutation: StepView
+  /** After an Orb of Augmentation too: both positions are as wanted. */
+  augmentation: StepView
+}
+
+export interface StepView {
+  chance: Mass
+  /** Likeliest first; they add up to `chance`. */
+  rows: RowView[]
+}
+
+/** Each group by its place in the goal; null is a position no group fills. */
+export interface RowView {
+  prefix: number | null
+  suffix: number | null
+  chance: Mass
+}
