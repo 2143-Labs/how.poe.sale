@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Poe2Bridge } from '../wasm/pkg/solver.js'
-import { type BlockDraft, BlocksPanel } from './BlocksPanel'
+import { BlocksPanel, NEW_FILTER } from './BlocksPanel'
 import { percent } from './format'
 import type { RollView, SideView, Strength } from './types'
 
@@ -74,10 +74,10 @@ function OrbField({
   )
 }
 
-export function App({ bridge }: { bridge: Poe2Bridge }) {
+export function App({ bridge, storage }: { bridge: Poe2Bridge; storage: Storage | null }) {
   const [level, setLevel] = useState('82')
   // Kept here, not in the panel: the panel goes away while the item level is being retyped.
-  const [drafts, setDrafts] = useState<BlockDraft[]>([])
+  const [open, setOpen] = useState(NEW_FILTER)
   const [transmutation, setTransmutation] = useState<Strength>('normal')
   const [augmentation, setAugmentation] = useState<Strength>('normal')
   const result = useMemo(() => roll(bridge, level, transmutation), [bridge, level, transmutation])
@@ -127,11 +127,12 @@ export function App({ bridge }: { bridge: Poe2Bridge }) {
           <>
             <BlocksPanel
               bridge={bridge}
+              storage={storage}
               itemLevel={result.view.itemLevel}
               transmutation={transmutation}
               augmentation={augmentation}
-              drafts={drafts}
-              setDrafts={setDrafts}
+              open={open}
+              setOpen={setOpen}
             />
             <div className="roll-sides">
               <Side title="Prefixes" side={result.view.prefixes} />
