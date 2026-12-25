@@ -56,7 +56,7 @@ Path of Exile 2 is separate. `python3 crates/poe2/data/gen.py weights` refetches
 
 ## Deploy
 
-- Every push to `main` builds `ghcr.io/2143-labs/how-poe-sale:sha-<commit>` and commits that tag to `apps/how-poe-sale.yaml` in [2143-Labs/argo](https://github.com/2143-Labs/argo); Argo CD rolls it out to <https://how.john2143.com>.
+- Every push to `main` builds `registry.ts.2143.me/2143-labs/how-poe-sale:sha-<commit>` and commits that tag to `apps/how-poe-sale.yaml` in [2143-Labs/argo](https://git.2143.me/2143-Labs/argo); Argo CD rolls it out to <https://how.john2143.com>.
 - Roll back by reverting that bump commit in the argo repo.
 - Every open pull request from this repository gets a preview at `https://how-<PR number>.john2143.com`, built from the PR's head commit. Previews scale to zero, so the first request after a while takes about 30 seconds. Pull requests from forks get no image and no working preview.
 
