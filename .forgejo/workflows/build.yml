@@ -8,14 +8,13 @@ on:
   # same gate as one based on main. The deploy job still runs only on a push to main.
   pull_request: {}
   workflow_dispatch:
-permissions: { contents: read, packages: write }
 jobs:
   test:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, nixos]
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: nix develop -c bash scripts/fetch-data.sh
       - run: nix develop -c cargo run -p cli --release -- bundle --raw data/raw --rules rules --out data/bundle.json
       - run: nix develop -c cargo run -p cli --release -- bundle --raw games/simple/raw --rules games/simple/rules --claims rules/claims.json --out data/simple.json
@@ -29,9 +28,10 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, nixos]
     timeout-minutes: 60
+    enable-openid-connect: true
     outputs: { tag: "${{ steps.tag.outputs.tag }}" }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: tag
         name: Tag is the commit that produced the image
         run: echo "tag=sha-${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}" >> "$GITHUB_OUTPUT"
@@ -42,39 +42,31 @@ jobs:
           set -euo pipefail
           command -v attic >/dev/null || { echo "attic not installed; skipping"; exit 0; }
           XDG_CONFIG_HOME=/etc attic push 2143nix ./result || echo "::warning::attic push failed"
-      - name: Push to GHCR
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Push to zot
         run: |
           set -euo pipefail
           RESULT=$(readlink -f ./result)   # buildLayeredImage emits a gzipped tar, not a directory
-          printf '%s' "$GITHUB_TOKEN" | skopeo login --username "${{ github.actor }}" --password-stdin ghcr.io
-          skopeo copy "docker-archive:$RESULT" "docker://ghcr.io/2143-labs/how-poe-sale:${{ steps.tag.outputs.tag }}"
+          auth=$(mktemp -d); trap 'rm -rf "$auth"' EXIT
+          scripts/ci-openbao-read.sh how-poe-sale-ci-registry john2143-com/default/zot-how-poe-sale-ci "$auth/zot.json"
+          export REGISTRY_AUTH_FILE="$auth/auth.json"
+          jq -j .token "$auth/zot.json" | skopeo login --authfile "$REGISTRY_AUTH_FILE" --username "$(jq -r .username "$auth/zot.json")" --password-stdin registry.ts.2143.me
+          skopeo copy --format oci "docker-archive:$RESULT" "docker://registry.ts.2143.me/2143-labs/how-poe-sale:${{ steps.tag.outputs.tag }}"
   deploy:
     needs: image
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, nixos]
     timeout-minutes: 15
-    concurrency: { group: how-poe-sale-argo-bump, cancel-in-progress: false }
+    enable-openid-connect: true
     steps:
-      - uses: actions/checkout@v5
-        with: { repository: 2143-Labs/argo, ssh-key: "${{ secrets.DEPLOY_KEY_ARGO }}" }
-      # On the very first run apps/how-poe-sale.yaml already carries this SHA (written by hand when the app
-      # was added to argo), so the job exits 0 with "already at sha-…" and no commit. That is success.
-      - env: { NEW_TAG: "${{ needs.image.outputs.tag }}" }
+      - name: Point argo at the new image
+        env:
+          # Authorized Integration "how.poe.sale-fj" (argo scripts/forgejo-ci-integrations.sh). Not a secret.
+          AUDIENCE: "u:35:fb13bb1c-eccb-47b8-a972-d3e7b6379bf2"
+          TAG: ${{ needs.image.outputs.tag }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          file=apps/how-poe-sale.yaml
-          for attempt in 1 2 3; do
-            git fetch origin main && git reset --hard origin/main
-            hits=$(grep -c -- '- { name: image.tag, value: ' "$file" || true)
-            [ "$hits" = "1" ] || { echo "expected one image.tag parameter in $file, found $hits" >&2; exit 1; }
-            sed -i -E "s|(- \{ name: image\.tag, value: )[^ ]+( \})|\1${NEW_TAG}\2|" "$file"
-            grep -q -- "- { name: image.tag, value: ${NEW_TAG} }" "$file"
-            if git diff --quiet -- "$file"; then echo "already at ${NEW_TAG}"; exit 0; fi
-            git add -- "$file" && git commit -m "bump how-poe-sale image to ${NEW_TAG}"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt * 5))
-          done
-          echo "push failed after 3 attempts" >&2; exit 1
+          dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
+          git clone -q https://git.2143.me/2143-Labs/argo.git "$dir"
+          "$dir/scripts/ci-bump.sh" "bump how-poe-sale image to $TAG" \
+            param apps/how-poe-sale.yaml image.repository registry.ts.2143.me/2143-labs/how-poe-sale \
+            param apps/how-poe-sale.yaml image.tag "$TAG"
